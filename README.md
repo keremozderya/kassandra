@@ -1,4 +1,4 @@
-# Açık Alarm
+# Kassandra
 
 Bir güvenlik sensörünün alarmını, o alarmın duyulmasını istemeyebilecek tarafın tek başına kapatamadığı, herkese açık bir kayıt katmanı. Monad Blitz Kayseri (19 Aralık 2026) için etkinlikte yazıldı.
 
@@ -92,7 +92,7 @@ Yerel zincirde denemek için `web/.env.example` dosyasındaki adımlara bakın.
 - Ağ: Monad testnet (chain ID 10143)
 - Adres: `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`
 - Gezgin: https://testnet.monadvision.com/address/0x4F691cF44D061Bc6fa373cEa567805B06A744a52
-- Canlı site: _(yayın bekleniyor)_
+- Canlı site: https://keremozderya.github.io/kassandra/
 
 ## Ölçümler
 
@@ -100,11 +100,11 @@ Monad testnet'te, demo sensörüyle ölçülen değerler:
 
 | Ölçüm | Değer |
 |---|---|
-| Medyan onay süresi (gönder → onay) | _(ölçüm bekleniyor)_ |
-| Sıradan ölçüm işlemi `gasUsed` | _(ölçüm bekleniyor)_ |
-| Olay açan ölçüm işlemi `gasUsed` | _(ölçüm bekleniyor)_ |
-| İşlem başı maliyet (MON) | _(ölçüm bekleniyor)_ |
-| Demoda gönderilen işlem sayısı | _(ölçüm bekleniyor)_ |
+| Medyan onay süresi (gönder → onay) | 507 ms (60 saniyede 61 ölçüm; en düşük 260 ms, en yüksek 823 ms) |
+| Sıradan ölçüm işlemi `gasUsed` | 80.000 (verilen limite eşit; `eth_estimateGas` tahmini 48.565) |
+| Olay açan ölçüm işlemi `gasUsed` | 260.000 (verilen limite eşit; `eth_estimateGas` tahmini 178.207) |
+| İşlem başı maliyet (MON) | sıradan ölçüm 0,00816; olay açan ölçüm 0,02652 (gaz fiyatı 102 gwei) |
+| Testnet denemesinde gönderilen işlem | 68, hepsi başarılı (66 ölçüm, 1 sensör kaydı, 1 kesinti bildirimi) |
 
 ## Takım
 

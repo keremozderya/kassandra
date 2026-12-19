@@ -1,6 +1,6 @@
 # Teslim metni
 
-**Proje adı:** Açık Alarm
+**Proje adı:** Kassandra
 
 **Tek cümle:** Bir güvenlik sensörünün alarmını, o alarmın duyulmasını istemeyebilecek tarafın tek başına kapatamadığı, herkese açık bir kayıt katmanı.
 
@@ -10,7 +10,7 @@
 
 **Başlık iddiası:** İşletme, zincire ulaşmış bir alarmı tek başına kapatamaz ve silemez.
 
-**Neden Monad.** Sensör saniyede bir kayıt gönderir; bu 12 saniyelik bloklarla mümkün değildir. Testnet'te ölçtüğümüz değerler: medyan onay süresi _(ölçüm bekleniyor)_, işlem başı maliyet _(ölçüm bekleniyor)_. Garanti vermiyoruz, ölçtüğümüzü söylüyoruz.
+**Neden Monad.** Sensör saniyede bir kayıt gönderir; bu 12 saniyelik bloklarla mümkün değildir. Testnet'te ölçtüğümüz değerler: medyan onay süresi 507 ms (60 saniyede 61 ölçüm), sıradan ölçüm işlemi başına 0,00816 MON; 68 işlemin 68'i başarılı. Garanti vermiyoruz, ölçtüğümüzü söylüyoruz.
 
 **Ne değildir.**
 - Gaz dedektörü ya da tahliye sistemi değildir; mevcut sistemin üstüne eklenen bağımsız bir kayıt katmanıdır.
@@ -20,8 +20,8 @@
 - Olayın kapanması kaydın kapanmasıdır, ortamın güvenli olduğu kararı değildir.
 
 **Bağlantılar.**
-- Repo: https://github.com/keremozderya/monad-blitz-kayseri
-- Canlı site: _(yayın bekleniyor)_
+- Repo: https://github.com/keremozderya/kassandra
+- Canlı site: https://keremozderya.github.io/kassandra/
 - Sözleşme (Monad testnet): `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`
 - Gezgin: https://testnet.monadvision.com/address/0x4F691cF44D061Bc6fa373cEa567805B06A744a52
 - Demo videosu: _(yükleme bekleniyor)_

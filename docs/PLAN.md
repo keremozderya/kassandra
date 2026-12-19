@@ -1,10 +1,12 @@
-# Proje planı: Açık Alarm
+# Proje planı: Kassandra
 
 > Durum: **plan ve iş bölümü hazır (19 Aralık 2026, 12:20).** Kerem başlama promptunu gönderince kodlama başlar. Bu dosyayı yalnızca Kerem'in Claude'u değiştirir; değişiklik isteyen `docs/ILETISIM.md`'ye yazar.
 >
-> "Açık Alarm" çalışma adıdır; Kerem değiştirebilir.
+> Proje adı **Kassandra** (Kerem, 19 Aralık 13:58). Eski çalışma adı "Açık Alarm"tı; kodda `acik-alarm:` önekli tarayıcı anahtarları bilerek değiştirilmedi.
 
 ## 1. Konu ve proje fikri
+
+**Ad.** Kassandra, Truva'nın doğruyu söyleyen ama kimsenin inanmadığı kâhinidir. Sunum cümlesi: "Kassandra doğruyu söyledi, kimse dinlemedi. Bu kez uyarı kayıt altında ve kimse tek başına susturamıyor." Ürün insanları alarma uymaya zorlamaz; "artık dinlenecek" denmez, "yok sayıldığı kayıtta kalacak" denir.
 
 **Tek cümle:** Bir güvenlik sensörünün alarmını, o alarmın duyulmasını istemeyebilecek tarafın tek başına kapatamadığı, herkese açık bir kayıt katmanı.
 
@@ -262,7 +264,7 @@ pnpm lint
 pnpm build
 ```
 
-**Yayın** (yalnızca Kerem; site `https://keremozderya.github.io/monad-blitz-kayseri/`)
+**Yayın** (yalnızca Kerem; site `https://keremozderya.github.io/kassandra/`)
 ```
 bash deploy/publish.sh
 ```
@@ -367,13 +369,13 @@ Teslim kapanışı **16:30**. O saatte site ve sözleşme yayında, repo public,
 
 **Verilen kararlar**
 - Konu: sensör alarmı için bağımsız kayıt katmanı (Kerem, 19 Aralık).
+- Proje adı Kassandra; "Kanarya" Blitz Antalya'daki KANARYA projesiyle çakıştığı için kullanılmadı (Kerem, 19 Aralık).
 - Kapsam genel sensör, anlatım maden örneğiyle (Kerem, 19 Aralık).
 - wagmi yok, tarayıcı cüzdanları; Vite, Next.js değil (Claude'un kararı, risk azaltmak için; Kerem değiştirebilir).
 - Kod tanımlayıcıları İngilizce, arayüz metni Türkçe (Claude'un kararı).
 
 **Kerem'den beklenenler**
-1. Proje adı: "Açık Alarm" kalsın mı.
-2. Deploy cüzdanı: `cast wallet new monad-deployer -p`, faucet ya da blitz.devnads.com'dan MON.
+1. Deploy cüzdanı: `cast wallet new monad-deployer -p`, faucet ya da blitz.devnads.com'dan MON.
 3. Demo cüzdanlarına MON gönderme (kurulum sayfasındaki adreslere).
 4. Vercel yayını, repoyu public yapma, video kaydı, teslim.
 

@@ -17,7 +17,6 @@ const LIMITS = [
   'Olayın kapanması kaydın kapanmasıdır; ortamın güvenli olduğu kararı değildir.',
 ] as const
 
-const PENDING = <span className="text-muted">ölçüm bekleniyor</span>
 
 export default function HakkindaPage() {
   return (
@@ -31,7 +30,7 @@ export default function HakkindaPage() {
         <Panel title="Ne yapar" className="lg:col-span-2">
           <div className="max-w-[72ch] space-y-3">
             <p>
-              Açık Alarm, bir güvenlik sensörünün alarmını herkese açık bir kayda dönüştürür. Sensör verisi Monad'daki tek
+              Kassandra, bir güvenlik sensörünün alarmını herkese açık bir kayda dönüştürür. Sensör verisi Monad'daki tek
               bir sözleşmeye saniyede bir yazılır. Ölçüm güvenli aralığın dışına çıkınca sözleşme bir olay açar ve bu olayı
               herkes görebilir.
             </p>
@@ -75,10 +74,12 @@ export default function HakkindaPage() {
             Monad testnet'te demo sensörüyle ölçülen değerler. Garanti değil, ölçtüğümüz değerlerdir.
           </p>
           <DataList>
-            <DataRow label="Medyan onay süresi (gönder → onay)">{PENDING}</DataRow>
-            <DataRow label="Sıradan ölçüm işlemi, harcanan gaz">{PENDING}</DataRow>
-            <DataRow label="Olay açan ölçüm işlemi, harcanan gaz">{PENDING}</DataRow>
-            <DataRow label="İşlem başı maliyet">{PENDING}</DataRow>
+            <DataRow label="Medyan onay süresi (gönder → onay)">507 ms</DataRow>
+            <DataRow label="Ölçüm aralığı (61 ölçüm)">260 – 823 ms</DataRow>
+            <DataRow label="Sıradan ölçüm işlemi, ücretlenen gaz">80.000</DataRow>
+            <DataRow label="Olay açan ölçüm işlemi, ücretlenen gaz">260.000</DataRow>
+            <DataRow label="Sıradan ölçüm maliyeti">0,00816 MON</DataRow>
+            <DataRow label="Testnet denemesinde başarılı işlem">68 / 68</DataRow>
           </DataList>
         </Panel>
 

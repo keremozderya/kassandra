@@ -27,7 +27,7 @@ export default function App() {
                 <circle cx="10" cy="10" r="4.5" fill="currentColor" />
                 <circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
               </svg>
-              Açık Alarm
+              Kassandra
             </NavLink>
             <nav aria-label="Sayfalar" className="flex flex-wrap gap-1">
               {NAV.map((item) => (

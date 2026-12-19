@@ -3,7 +3,7 @@
 Bu dosya Kerem'in yeni Claude oturumu içindir. Önce bunu, sonra `AGENTS.md` dosyasını baştan sona oku. Kerem'le Türkçe, kısa ve net konuş.
 
 ## Durum (19 Aralık 2026, duyurudan önce)
-- Repo: `keremozderya/monad-blitz-kayseri` (private). Yerel: `C:\Users\hp\Desktop\monad-blitz-kayseri`.
+- Repo: `keremozderya/kassandra` (public; eski adı `monad-blitz-kayseri`). Yerel: `C:\Users\hp\Desktop\monad-blitz-kayseri`.
 - İçerik yalnızca koordinasyon dosyaları: `AGENTS.md` (ortak kurallar), `CLAUDE.md` (`@AGENTS.md`), `docs/PLAN.md` (boş şablon), `docs/GOREVLER.md` (boş iş tahtası), `docs/ILETISIM.md` (mesaj defteri), `.gitignore`, `.gitattributes`.
 - **Kod yok, bilerek.** Yarışmada önceden hazırlanmış kod kuralı olabilir; organizatörlere sorulup sorulmadığı bilinmiyor.
 - Takım: Kerem (Claude Code), Mustafa (Claude Code, GitHub `mustafa-demir99`), Nazlıcan (Claude Code, GitHub `nazlican-celik`). Toplam 3 ajan; Codex kullanılmıyor.
@@ -29,7 +29,7 @@ Bu dosya Kerem'in yeni Claude oturumu içindir. Önce bunu, sonra `AGENTS.md` do
 ```
 Bu repoda 3 kişilik bir takımız ve 3 ajanla çalışıyoruz: Kerem (Claude), Mustafa (Claude) ve Nazlıcan (Claude). Ben <İSİM>, aracım Claude. Ajanlar birbiriyle yalnızca repo üzerinden haberleşiyor. Benimle Türkçe konuş.
 
-1. Repo yoksa klonla: `git clone https://github.com/keremozderya/monad-blitz-kayseri.git`, sonra klasöre gir. İki ajan kullanıyorsam her ajan için ayrı klasöre klonla (örneğin `git clone https://github.com/keremozderya/monad-blitz-kayseri.git monad-blitz-kayseri-codex`). Repo varsa `git pull --rebase` çalıştır.
+1. Repo yoksa klonla: `git clone https://github.com/keremozderya/kassandra.git`, sonra klasöre gir. İki ajan kullanıyorsam her ajan için ayrı klasöre klonla (örneğin `git clone https://github.com/keremozderya/monad-blitz-kayseri.git monad-blitz-kayseri-codex`). Repo varsa `git pull --rebase` çalıştır.
 2. Kökteki AGENTS.md dosyasını baştan sona oku. Bu oturum boyunca kurallarına uy, özellikle "İş almadan önce (kilit kuralı)" ve "Çalışırken" bölümlerine.
 3. docs/PLAN.md dosyasını baştan sona oku. Proje ne, kapsam ne, sözleşme arayüzü ne, hepsini öğren.
 4. docs/GOREVLER.md dosyasında bana (<İSİM> (<ARAÇ>)) atanan işleri ve dokunacağım dosyaları bul. docs/ILETISIM.md'nin en üstteki girdilerini oku.

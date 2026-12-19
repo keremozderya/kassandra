@@ -8,7 +8,7 @@ Hazırlık (kayıttan önce):
 
 | # | Süre | Ekranda | Ne yapılır | Ne söylenir |
 |---|---|---|---|---|
-| 0 | 0-8 sn | Pano | Hiçbir şey | "Tehlikeyi bildiren sistemin tek kontrolü, tehlikenin duyulmasını istemeyebilecek taraftaysa ne olur? Açık Alarm bu soruya bir kayıt katmanıyla cevap veriyor." |
+| 0 | 0-8 sn | Pano | Hiçbir şey | "Tehlikeyi bildiren sistemin tek kontrolü, tehlikenin duyulmasını istemeyebilecek taraftaysa ne olur? Kassandra bu soruya bir kayıt katmanıyla cevap veriyor." |
 | 1 | 8-18 sn | Sensör + Pano | Sensör saniyede bir ölçüm gönderiyor | "Bu bir metan sensörü benzetimi. Her saniye ölçüm Monad testnet'e yazılıyor. Pano zincirden okuyor: durum normal." |
 | 2 | 18-30 sn | Sensör → Pano | Sensörde **Tehlike (2,00)** düğmesi | "Değer eşiği aşıyor. İşlem onaylandığı anda sözleşme olayı açıyor: pano kırmızı. Bu olayı artık kimse silemez." |
 | 3 | 30-45 sn | Pano | **İşletme olarak kapatmayı onayla** | "İşletme alarmı kapatmak istiyor. Sözleşme reddediyor, çünkü ölçümler hâlâ tehlikeli. Reddedilen deneme sayacı arttı ve deneme zincirde kayıtlı." |
@@ -19,4 +19,4 @@ Hazırlık (kayıttan önce):
 Notlar:
 - Adım 4'te sensör en az 10 saniye (demo sensörünün sessizlik süresi) durmalı. Süre kısa kalırsa izleyici bildirim göndermez.
 - Adım 5'te kapatma için beş art arda güvenli ölçüm gerekir. Çekimde bu bekleme kesilebilir; anlatımda "beş ölçüm sonra" denir.
-- Ölçülen onay süresi ve işlem maliyeti hazır olursa adım 1'de tek cümleyle söylenir: _(ölçüm bekleniyor)_.
+- Ölçülen onay süresi ve işlem maliyeti adım 1'de tek cümleyle söylenir: "Testnet'te medyan onay süresini 507 milisaniye ölçtük; bir ölçüm 0,008 MON tutuyor."

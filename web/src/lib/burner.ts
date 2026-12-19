@@ -23,6 +23,7 @@ export const ROLE_DESCRIPTIONS: Record<Role, string> = {
   watcher: 'Veri kesintisini zincire bildiren bağımsız süreç.',
 }
 
+// Anahtar öneki eski çalışma adını taşır; değiştirilirse tarayıcılardaki demo cüzdanları kaybolur.
 const STORAGE_PREFIX = 'acik-alarm:burner:'
 const cache = new Map<Role, PrivateKeyAccount>()
 
