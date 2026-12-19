@@ -9,15 +9,25 @@ import { useActiveSensorId } from '../../lib/sensorId'
 import { AddressLink, Button, Field, Mono, Notice, PageHeader, Panel, TextInput, TxLink } from '../../lib/ui'
 import { usePolling } from '../../lib/usePolling'
 
-/** İşletme cüzdanından diğer demo cüzdanlarına dağıtılacak tutarlar (wei). */
 const MON = 1_000_000_000_000_000_000n
-const DISTRIBUTION: readonly { role: Role; amount: bigint }[] = [
-  { role: 'reporter', amount: 8n * MON },
-  { role: 'representative', amount: MON / 2n },
-  { role: 'watcher', amount: MON / 2n },
-]
-/** Dağıtım için İşletme cüzdanında bulunması gereken en düşük bakiye: 9 MON dağıtılır, 0,5 MON işletmede kalır. */
-const DISTRIBUTION_MIN = (19n * MON) / 2n
+/** Dağıtımda İşletme cüzdanında bırakılan tutar: sensör kaydı ve kapatma onayları için. */
+const OPERATOR_KEEPS = (4n * MON) / 10n
+/** Temsilci ve İzleyici'ye giden sabit tutar: birkaç onay ya da kesinti bildirimi için yeter. */
+const SMALL_SHARE = (3n * MON) / 10n
+/** Dağıtım için İşletme cüzdanında bulunması gereken en düşük bakiye. */
+const DISTRIBUTION_MIN = 2n * MON
+
+/**
+ * İşletme bakiyesini böler: Temsilci ve İzleyici sabit küçük pay alır, İşletme'de küçük bir pay kalır,
+ * geri kalanın tamamı Sensör'e gider (ölçümler onun bakiyesinden harcanır).
+ */
+function planDistribution(operatorBalance: bigint): readonly { role: Role; amount: bigint }[] {
+  return [
+    { role: 'representative', amount: SMALL_SHARE },
+    { role: 'watcher', amount: SMALL_SHARE },
+    { role: 'reporter', amount: operatorBalance - OPERATOR_KEEPS - 2n * SMALL_SHARE },
+  ]
+}
 
 /** Bir cüzdanın art arda işlem gönderebilmesi için gereken en düşük bakiye (rezerv kuralı payıyla). */
 const LOW_BALANCE = 200_000_000_000_000_000n // 0,2 MON
@@ -60,8 +70,9 @@ function Wallets() {
     setBusy(true)
     setError(null)
     try {
-      for (const [i, target] of DISTRIBUTION.entries()) {
-        setProgress(`${ROLE_LABELS[target.role]} cüzdanına gönderiliyor (${i + 1}/${DISTRIBUTION.length})`)
+      const plan = planDistribution(await readBalance(getBurnerAddress('operator')))
+      for (const [i, target] of plan.entries()) {
+        setProgress(`${ROLE_LABELS[target.role]} cüzdanına gönderiliyor (${i + 1}/${plan.length})`)
         await transferMon('operator', getBurnerAddress(target.role), target.amount)
         // Monad rezerv bakiye kuralı: art arda değer gönderimleri arasında birkaç blok beklenir.
         await new Promise((resolve) => setTimeout(resolve, 2500))
@@ -95,15 +106,16 @@ function Wallets() {
       <div className="mt-5 border-t border-line/70 pt-5">
         <h3 className="font-medium">Tek gönderimle fonla</h3>
         <p className="mt-1 max-w-[62ch] text-sm text-muted">
-          MetaMask'ten yalnızca İşletme adresine 10 MON gönder. Sonra bu düğme İşletme cüzdanından Sensör'e 8,
-          Temsilci ve İzleyici'ye 0,5'er MON aktarır.
+          MetaMask'ten yalnızca İşletme adresine MON gönder (en az 2; bir prova ve bir çekim için 4 yeter). Bu düğme
+          Temsilci ve İzleyici'ye 0,3'er MON aktarır, İşletme'de 0,4 MON bırakır, kalanı Sensör'e gönderir. Bir
+          ölçüm yaklaşık 0,008 MON tutar.
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <Button onClick={() => void distribute()} loading={busy} disabled={!canDistribute}>
             Diğer cüzdanlara dağıt
           </Button>
           {!canDistribute && operatorBalance !== undefined ? (
-            <span className="text-sm text-muted">İşletme cüzdanında en az 9,5 MON olmalı.</span>
+            <span className="text-sm text-muted">İşletme cüzdanında en az 2 MON olmalı.</span>
           ) : null}
         </div>
         {progress ? (
