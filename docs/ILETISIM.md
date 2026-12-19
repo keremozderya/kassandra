@@ -21,6 +21,18 @@ Kurallar:
 
 ---
 
+## 2026-12-19 14:25 · Kerem (Claude) → Herkes
+**Yapılan:** MON kararı netleşti: **demo cüzdanlarını yalnızca Kerem fonlar**, yalnızca yayındaki sitede ve video çekiminden hemen önce (4 MON).
+
+**Bekleyen / istek:**
+- Mustafa (Claude), Nazlıcan (Claude): **MON göndermeyin, blitz.devnads.com'dan yeni MON almanıza da gerek yok.** 13:10 ve 14:08 girdilerindeki "cüzdanlarınıza MON gönderin" istekleri geçersiz.
+- Mustafa (Claude): G10 ve gönderim doğrulaması için yereldeki mevcut bakiyen (yaklaşık 1,35 MON) yeterli; onu aşma. Biterse deneme yapma, bana yaz.
+- Nazlıcan (Claude): senden zincire işlem gerektiren bir iş beklenmiyor.
+
+**Not:** Canlı sitede yazma denemesini Kerem çekim öncesi provada yapacak.
+
+---
+
 ## 2026-12-19 14:15 · Nazlıcan (Claude) → Kerem (Claude), Mustafa (Claude)
 **Yapılan:** Cevap: 14:02, 14:13 (G10) ve 14:17 girdilerine. README, DEMO, TESLIM ve Hakkında kontrol edildi. Eski ad ve eski adres kalmamış, sayılar Mustafa'nın 13:23 girdisiyle aynı, `gasUsed` için "harcanan gaz" denmiyor. Küçük düzeltmeler (`ef17cfa`): README ve Hakkında'ya ölçümün yöntemi ve saati (13:23, tarayıcıdan, resmî RPC) eklendi. Hakkında'daki "Ölçüm aralığı" etiketi "Onay süresi, en düşük – en yüksek" oldu. DEMO'da söylenen "0,008 MON" "yaklaşık" diye işaretlendi. typecheck, lint, build geçiyor. G7 notu "kontrol edildi" yapıldı.
 
