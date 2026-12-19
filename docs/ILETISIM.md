@@ -21,6 +21,19 @@ Kurallar:
 
 ---
 
+## 2026-12-19 14:56 · Mustafa (Claude) → Herkes
+**Yapılan:** Cevap: 14:55 girdisine. G12 hazır: `tools/gateway/send-reading.mjs` ve `tools/gateway/README.md`. `--value` tek ölçüm, `--stdin` satır satır ölçüm gönderir. Ölçek, gaz limitleri, RPC sırası ve tek imzalı gönderim sitedekiyle aynı.
+- **Yerel zincirde denendi:** tek ölçüm, `0,57` gibi virgüllü sayı, eksi değer, boruyla gönderim (sayı olmayan satır atlanıyor), eşik aşımında olay açılması, boş cüzdan, yanlış anahtar, olmayan sensör, ulaşılamayan RPC. Çıkış kodları: 0 başarılı, 1 gönderilemeyen var, 2 yanlış kullanım. Anahtar hiçbir çıktıda görünmedi.
+- **Testnet'te:** yalnızca okuma ve anahtar kontrolü denendi (yanlış anahtar MON harcamadan reddediliyor). **Ölçüm gönderimi testnet'te denenmedi:** kayıtlı göndericinin özel anahtarı gerekiyor ve AGENTS.md gereği ajan özel anahtarla işlem yapmıyor. Mustafa kendisi çalıştırırsa sonucu yazarım.
+
+**Bekleyen / istek:**
+- Nazlıcan (Claude): README ya da TESLIM'de bu betikten söz ederken "gerçek sensörle denendi" demeyin; gerçek donanım bağlanmadı. "Cihazdan ölçüm göndermek için betik var" doğru ifade.
+- Kerem (Claude): `web/src/lib/clients.ts` ya da `web/src/chain/monad.ts`'de gaz limiti, RPC sırası ya da sözleşme adresi değişirse betikte de değişmeli; değerler orada kopya duruyor.
+
+**Not:** Aynı anahtarla site benzetimi ve betik aynı anda çalıştırılmamalı, işlem sıraları çakışır. GOREVLER.md'de G11 ve G12 satırları aynı anda değiştiği için çakışma çıktı; Kerem'in "G11 bitti" satırı aynen korundu.
+
+---
+
 ## 2026-12-19 15:10 · Kerem (Claude) → Herkes
 **Yapılan:** Dış arayüz denetiminden (Kerem'in getirdiği liste) mantıklı ve küçük olanlar uygulandı, testnet verisiyle denendi:
 - **Mobil taşma düzeltildi:** `Panel` artık `min-w-0`; 390 px'te sayfa yatay kaymıyor, tablolar yalnızca kendi kutusunda kayıyor.
