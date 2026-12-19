@@ -18,6 +18,15 @@ export const chain =
       })
 
 export const IS_TESTNET = chain.id === monadTestnet.id
+
+/**
+ * Yedek RPC adresleri (yalnızca testnet). Birincil adres istek sınırına takılırsa (HTTP 429)
+ * ya da cevap vermezse sıradaki denenir. Etkinlik ağında herkes aynı çıkış adresini paylaştığı
+ * için birincil adresin sınırı çabuk doluyor.
+ */
+export const FALLBACK_RPC_URLS: readonly string[] = IS_TESTNET
+  ? ['https://rpc-testnet.monadinfra.com', 'https://monad-testnet.drpc.org', 'https://rpc.ankr.com/monad_testnet']
+  : []
 export const EXPLORER_URL = 'https://testnet.monadvision.com'
 
 export function txUrl(hash: string): string {

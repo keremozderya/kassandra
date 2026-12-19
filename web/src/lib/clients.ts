@@ -4,6 +4,7 @@ import {
   createPublicClient,
   createWalletClient,
   encodeFunctionData,
+  fallback,
   http,
   parseEventLogs,
   type Address,
@@ -11,11 +12,31 @@ import {
   type TransactionReceipt,
 } from 'viem'
 import { OPEN_ALARM_ADDRESS, openAlarmAbi } from '../chain/contract'
-import { chain, RPC_URL } from '../chain/monad'
+import { chain, FALLBACK_RPC_URLS, RPC_URL } from '../chain/monad'
 import { getBurnerAccount, type Role } from './burner'
 
-/** Tüm okumalar bu istemciden yapılır. Sayfalar kendi istemcisini kurmaz. */
-export const publicClient = createPublicClient({ chain, transport: http(RPC_URL), pollingInterval: 250 })
+/**
+ * Birincil RPC, ardından yedekler. Her adres tek kez denenir (kendi içinde yeniden deneme yok);
+ * hata ya da istek sınırı olursa sıradaki adrese geçilir.
+ */
+function makeTransport() {
+  const urls = [RPC_URL, ...FALLBACK_RPC_URLS]
+  return fallback(
+    urls.map((url) => http(url, { retryCount: 0, timeout: 6_000 })),
+    { retryCount: 1 },
+  )
+}
+
+/**
+ * Tüm okumalar bu istemciden yapılır. Sayfalar kendi istemcisini kurmaz.
+ * Aynı anda yapılan sözleşme okumaları tek bir istekte birleştirilir (multicall), RPC istek sayısı düşer.
+ */
+export const publicClient = createPublicClient({
+  chain,
+  transport: makeTransport(),
+  pollingInterval: 250,
+  batch: { multicall: { wait: 16 } },
+})
 
 export type WriteFunction = 'registerSensor' | 'submitReading' | 'reportSilence' | 'approveClose'
 
@@ -76,7 +97,7 @@ let syncSupported = true
 let feeCache: { at: number; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint } | null = null
 
 function makeWallet(role: Role) {
-  return createWalletClient({ account: getBurnerAccount(role), chain, transport: http(RPC_URL) })
+  return createWalletClient({ account: getBurnerAccount(role), chain, transport: makeTransport() })
 }
 
 function walletFor(role: Role) {

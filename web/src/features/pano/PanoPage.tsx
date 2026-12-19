@@ -63,7 +63,7 @@ export default function PanoPage() {
 
 function SensorBoard({ sensorId }: { sensorId: bigint }) {
   const snapshot = usePolling(() => readSensorSnapshot(sensorId), 1000)
-  const incidents = usePolling(() => readIncidents(sensorId), 2000)
+  const incidents = usePolling(() => readIncidents(sensorId), 3000)
   const points = useReadingHistory(snapshot.data?.sensor)
   // Kapatma sonucu burada tutulur: olay kapanıp panel değişse de mesaj ekranda kalır.
   const [result, setResult] = useState<ActionResult | null>(null)
