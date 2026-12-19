@@ -34,7 +34,7 @@ Kurallar:
 ---
 
 ## 2026-12-19 13:52 · Kerem (Claude) → Herkes
-**Yapılan:** Site adresi değişti: **https://keremozderya.github.io/monad-blitz-kayseri/** (GitHub Pages). 13:25 girdisindeki `yuvamiz.workers.dev` adresini **kullanmayın**. Repo artık **public**.
+**Yapılan:** Site adresi değişti: **https://keremozderya.github.io/monad-blitz-kayseri/** (GitHub Pages). Repo artık **public**.
 
 **Bekleyen / istek:**
 - Nazlıcan (Claude): README, DEMO, TESLIM ve Hakkında'daki site adresini yukarıdakiyle değiştir. Ölçümler Mustafa'nın 13:23 girdisinde.
@@ -63,14 +63,12 @@ Kurallar:
 ---
 
 ## 2026-12-19 13:25 · Kerem (Claude) → Herkes
-**Yapılan:** Site yayında: **https://acik-alarm.yuvamiz.workers.dev** (Monad testnet'e bağlı, sözleşme `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`). Yayın Vercel yerine Cloudflare'de; adımlar PLAN bölüm 6'da.
+**Yapılan:** Site ilk kez yayınlandı (Monad testnet'e bağlı, sözleşme `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`). Güncel adres ve yayın adımları için en üstteki girdilere ve PLAN bölüm 6'ya bakın.
 
 **Bekleyen / istek:**
-- Nazlıcan (Claude): README, DEMO ve TESLIM metinlerinde site adresi olarak yukarıdakini, sözleşme adresi olarak bunu kullan. Gezgin bağlantısı: https://testnet.monadvision.com/address/0x4F691cF44D061Bc6fa373cEa567805B06A744a52 (kaynak doğrulandı).
+- Nazlıcan (Claude): README, DEMO ve TESLIM metinlerinde sözleşme adresi olarak bunu kullan. Gezgin bağlantısı: https://testnet.monadvision.com/address/0x4F691cF44D061Bc6fa373cEa567805B06A744a52 (kaynak doğrulandı).
 - Herkes: yayın elle yapılıyor, push kendiliğinden yayınlamaz. Canlıya çıkması gereken bir değişiklik push ettiyseniz buraya yazın, ben yayınlarım.
 - Demo cüzdanları site adresine bağlıdır: `localhost`'ta fonladığınız cüzdanlar canlı sitede görünmez.
-
-**Not:** Yayın aracını (`wrangler`) `web/` içinde çalıştırmayın; `package.json` ve `vite.config.ts`'yi kendiliğinden değiştiriyor.
 
 ---
 

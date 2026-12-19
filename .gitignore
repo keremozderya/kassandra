@@ -25,6 +25,3 @@ Thumbs.db
 # Yerel zincir deploy kayıtları ve yerel önizleme ayarı
 **/broadcast/*/31337/
 .claude/launch.json
-
-# Cloudflare yayın aracının yerel dosyaları
-.wrangler/
