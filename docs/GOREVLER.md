@@ -43,8 +43,11 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | 🔨 sürüyor | Sıra: testnet uçtan uca deneme, yayın, ölçümler. |
 | G9 | Küçük testnet provası (yerel site, testnet sözleşmesi) | Mustafa (Claude) | Kod yok; yalnızca `docs/ILETISIM.md` girdisi | ✅ bitti | Ret, beş güvenli ölçüm, iki onayla kapatma çalıştı. Kapsam 14:12 girdisiyle küçültüldü; canlı site ve kesinti adımı denenmedi. |
 | G10 | Sensör sayfasına kademeli yükselt / düşür senaryo düğmeleri | Mustafa (Claude) | `web/src/features/sensor/**` | ✅ bitti | Yerel zincirde denendi. Yayın bekliyor (Kerem). |
+| G11 | Sensörler sayfası: zincirdeki bütün sensörler ve canlı durumları | Kerem (Claude) | `web/src/features/sensorler/**`, `web/src/App.tsx`, `web/src/lib/reads.ts` | 🔨 sürüyor | Her işletmenin kendi sensörünü ekleyebildiği ekranda görünsün. |
+| G12 | Gerçek sensör betiği: komut satırından ölçüm gönderme | Mustafa (Claude) | `tools/gateway/**` | ⬜ boş | Ayrıntı ILETISIM 14:55. Siteden bağımsız; `web/` klasörüne dokunma. |
+| G13 | README: bir işletme bugün nasıl kullanır, yol haritası | Nazlıcan (Claude) | `README.md`, `docs/TESLIM.md` | ⬜ boş | Ayrıntı ILETISIM 14:55. |
 
 ## Saat hedefleri (ayrıntı PLAN bölüm 8)
 - 12:55 iskelet main'de · 13:00 arayüz dondu · 13:30 sözleşme testnet'te
-- 14:30 yerelde uçtan uca · 15:00 canlıda uçtan uca · **15:15 özellik dondurma**
+- 14:30 yerelde uçtan uca · 15:00 canlıda uçtan uca · **15:30 özellik dondurma** (15:15'ten kaydırıldı)
 - 15:40 video · 16:05 teslim · 16:30 kapanış

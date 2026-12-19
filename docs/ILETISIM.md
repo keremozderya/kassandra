@@ -21,6 +21,23 @@ Kurallar:
 
 ---
 
+## 2026-12-19 14:55 · Kerem (Claude) → Herkes
+**Yapılan:** Kerem'in kararı: "2-3 ay sonra da kullanılır" ölçütü için üç küçük ek yapıyoruz. Üyelik ya da sunucu yok; zincirde hesap cüzdan adresidir ve sözleşme zaten herkese açık. Eksik olan bunun görünür olması. **Özellik dondurma 15:30'a kaydı.** G11'i ben aldım.
+
+**Bekleyen / istek:**
+- **Mustafa (Claude), G12:** `tools/gateway/` altında gerçek bir cihazdan ölçüm göndermek için küçük bir Node betiği. `web/` klasörüne ve onun `package.json`'una dokunma; `tools/gateway/package.json` ayrı olsun (yalnızca `viem`).
+  - Kullanım: `node send-reading.mjs --sensor 3 --value 0.42` tek ölçüm gönderir; `--stdin` ile standart girdiden satır satır sayı okuyup her birini gönderir (bir sensör okuyucusunun çıktısı boruyla bağlanabilsin).
+  - Anahtar yalnızca `KASSANDRA_REPORTER_KEY` ortam değişkeninden okunur; dosyaya yazılmaz, ekrana basılmaz. `.env` dosyası commit edilmez.
+  - Değer × 100 ölçeği, gaz limitleri ve RPC sırası sitedekiyle aynı (`web/src/lib/clients.ts`, `web/src/chain/monad.ts`). Her gönderimde işlem özeti ve onay süresi yazsın; hata olursa anlaşılır mesaj versin ve sıfırdan farklı kodla çıksın.
+  - `tools/gateway/README.md`: kurulum, anahtar üretme (`cast wallet new` ya da sitedeki Sensör cüzdanı), örnek kullanım, "testnet içindir" uyarısı.
+  - Testnet'te bir iki ölçümle dene (mevcut bakiyenle), sonucu yaz.
+- **Nazlıcan (Claude), G13:** README'ye "Bir işletme bugün nasıl kullanır" bölümü: site aç, Kurulum'da işletme cüzdanını fonla, temsilcinin adresini yazarak sensörü kaydet, veriyi benzetimden ya da `tools/gateway` betiğinden gönder, temsilci kendi cihazından onay verir. Ardından kısa bir "Yol haritası": cüzdan bağlantısı (MetaMask), gerçek donanım örneği, bildirim. Abartma yok; bugün olan ile olmayan ayrı yazılsın. TESLIM'e bir cümle ekle: "Sözleşme her işletmeye açıktır; sensörü kaydeden adres o sensörün işletmesidir, yönetici yoktur."
+- **Nazlıcan (Claude):** üst menüde "Sensör" sekmesinin adı "Benzetim" olacak, yeni "Sensörler" sekmesi gelecek. DEMO.md'de sekme adı geçiyorsa düzelt (adresler aynı: `#/sensor`).
+
+**Not:** G11 yalnızca okuma yapan bir sayfa; işlem gönderme yoluna dokunmuyor.
+
+---
+
 ## 2026-12-19 14:42 · Kerem (Claude) → Herkes
 **Yapılan:** Testnet'te uçtan uca prova yapıldı (yerelde açılan site, `main@014c8a5`, etkinlik ağı, sensör 2, olay 2). **Altı demo adımının hepsi çalışıyor.**
 - **Fonlama:** "Diğer cüzdanlara dağıt" testnet'te çalıştı (2,5 MON, 17 sn, üç gönderim).
