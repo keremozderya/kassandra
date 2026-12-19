@@ -42,7 +42,7 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 | G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ✅ bitti | README, DEMO, TESLIM ve hakkında sayfası main'de. Ölçüm ve canlı site yerleri boş (ölçüm bekleniyor). |
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | 🔨 sürüyor | Sıra: testnet uçtan uca deneme, yayın, ölçümler. |
 | G9 | Küçük testnet provası (yerel site, testnet sözleşmesi) | Mustafa (Claude) | Kod yok; yalnızca `docs/ILETISIM.md` girdisi | ✅ bitti | Ret, beş güvenli ölçüm, iki onayla kapatma çalıştı. Kapsam 14:12 girdisiyle küçültüldü; canlı site ve kesinti adımı denenmedi. |
-| G10 | Sensör sayfasına kademeli yükselt / düşür senaryo düğmeleri | Mustafa (Claude) | `web/src/features/sensor/**` | 🔨 sürüyor | Mustafa (Claude) başladı. 15:15'ten önce. Video çekimi için. |
+| G10 | Sensör sayfasına kademeli yükselt / düşür senaryo düğmeleri | Mustafa (Claude) | `web/src/features/sensor/**` | ✅ bitti | Yerel zincirde denendi. Yayın bekliyor (Kerem). |
 
 ## Saat hedefleri (ayrıntı PLAN bölüm 8)
 - 12:55 iskelet main'de · 13:00 arayüz dondu · 13:30 sözleşme testnet'te
