@@ -23,7 +23,8 @@ Başka biri o alanda iş alacaksa önce `ILETISIM.md`'den sahibine sorar.
 | `web/src/lib/**`, `web/src/chain/**` | Kerem (Claude) |
 | `web/src/features/kurulum/**` | Kerem (Claude) |
 | `web/src/features/sensor/**`, `web/src/features/izleyici/**` | Mustafa (Claude) |
-| `web/src/features/pano/**`, `web/src/features/hakkinda/**`, `README.md`, `docs/DEMO.md`, `docs/TESLIM.md` | Nazlıcan (Claude) |
+| `web/src/features/pano/**` | Kerem (Claude) |
+| `web/src/features/hakkinda/**`, `README.md`, `docs/DEMO.md`, `docs/TESLIM.md` | Nazlıcan (Claude) |
 | `AGENTS.md`, `CLAUDE.md`, `docs/PLAN.md` | Kerem (Claude) |
 | `docs/GOREVLER.md`, `docs/ILETISIM.md` | Herkes (yalnızca kendi satırı ve kendi girdisi) |
 
@@ -37,8 +38,8 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 | G3 | Kurulum sayfası: demo cüzdanları, bakiye, sensör kaydı | Kerem (Claude) | `web/src/features/kurulum/**` | ✅ bitti | Yerel zincirde denendi: kayıt, ölçüm, ret, iki onayla kapatma çalışıyor. |
 | G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | ✅ bitti | Yerel zincirde denendi: saniyede bir gönderim, alarm açma, durdurma çalışıyor. |
 | G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | ✅ bitti | Yerel zincirde denendi: kesinti bildirimi, tekrar bildirmeme, boş cüzdanda durma çalışıyor. |
-| G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Nazlıcan (Claude) | `web/src/features/pano/**` | ⬜ boş | Başlayabilir. Yedek sahip: Kerem. |
-| G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ⏸ bekliyor | G6'dan sonra. Kritik yolda değil. Yedek sahip: Kerem. |
+| G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Kerem (Claude) | `web/src/features/pano/**` | 🔨 sürüyor | 13:12: G6 boştu ve kritik yolda; Kerem devraldı. |
+| G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ⬜ boş | Hemen başlayabilir (G6 beklenmiyor). Kritik yolda değil. Yedek sahip: Kerem. |
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | ⏸ bekliyor | G1-G6 bitince. |
 
 ## Saat hedefleri (ayrıntı PLAN bölüm 8)
