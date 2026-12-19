@@ -63,7 +63,7 @@
 - **Sözleşme:** Solidity `^0.8.28`, Foundry (`forge 1.10.1`). `foundry.toml` içinde `network = "monad"`.
 - **Arayüz:** Vite + React 19 + TypeScript + viem 2.x + Tailwind 4 + `react-router-dom` (`HashRouter`). Paket yöneticisi `pnpm`.
 - **Cüzdan:** wagmi yok. Roller tarayıcıda üretilen geçici cüzdanlarla (viem `generatePrivateKey`, `localStorage`) imzalar. Sunucu yok; site statik.
-- **Yayın:** Vercel (kök dizin `web/`).
+- **Yayın:** Cloudflare Workers statik dosya sunumu (`deploy/wrangler.jsonc`, kaynak `web/dist`).
 
 ```
 contracts/                     Foundry projesi
@@ -261,6 +261,15 @@ pnpm typecheck
 pnpm lint
 pnpm build
 ```
+
+**Yayın** (yalnızca Kerem; site `https://acik-alarm.yuvamiz.workers.dev`)
+```
+cd web
+VITE_CHAIN_ID=10143 VITE_RPC_URL=https://testnet-rpc.monad.xyz VITE_OPEN_ALARM_ADDRESS=0x4F691cF44D061Bc6fa373cEa567805B06A744a52 pnpm build
+cd ../deploy
+npx wrangler deploy
+```
+`web/.env.local` varsa derleme yerel zincire bakar; yukarıdaki değişkenler bunu ezer. `wrangler`ı `web/` içinde çalıştırma: projeye eklenti kurup dosyaları değiştiriyor.
 
 **İş bitince asgari kontrol:** sözleşmeye dokunan `forge build`, `forge test`, `forge fmt --check`; arayüze dokunan `pnpm typecheck`, `pnpm lint`, `pnpm build` ve tarayıcıda deneme.
 
