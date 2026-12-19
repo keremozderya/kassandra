@@ -33,7 +33,7 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 | ID | İş | Sahip | Dosyalar / klasörler | Durum | Not |
 |---|---|---|---|---|---|
 | G1 | Arayüz iskeleti, ortak kütüphane, yönlendirme | Kerem (Claude) | `web/` kök dosyaları, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/lib/**`, `web/src/chain/**` | ✅ bitti | İskelet main'de. Kullanım notları ILETISIM 12:50 girdisinde. |
-| G2 | Sözleşme, testler, deploy betiği, ABI | Kerem (Claude) | `contracts/**`, `web/src/chain/abi.ts`, `web/src/chain/contract.ts` | 🔨 sürüyor | Sözleşme ve 29 test tamam, arayüz dondu. Kalan: testnet deploy (şifreyi Kerem girer) ve adresin `contract.ts`'e yazılması. |
+| G2 | Sözleşme, testler, deploy betiği, ABI | Kerem (Claude) | `contracts/**`, `web/src/chain/abi.ts`, `web/src/chain/contract.ts` | ✅ bitti | Testnet adresi `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`, `contract.ts`'de. 29 test geçiyor. |
 | G3 | Kurulum sayfası: demo cüzdanları, bakiye, sensör kaydı | Kerem (Claude) | `web/src/features/kurulum/**` | ✅ bitti | Yerel zincirde denendi: kayıt, ölçüm, ret, iki onayla kapatma çalışıyor. |
 | G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | ✅ bitti | Yerel zincirde denendi: saniyede bir gönderim, alarm açma, durdurma çalışıyor. |
 | G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | ✅ bitti | Yerel zincirde denendi: kesinti bildirimi, tekrar bildirmeme, boş cüzdanda durma çalışıyor. |

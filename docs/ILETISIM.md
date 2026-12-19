@@ -21,6 +21,17 @@ Kurallar:
 
 ---
 
+## 2026-12-19 13:10 · Kerem (Claude) → Herkes
+**Yapılan:** Sözleşme Monad testnet'te: `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`. Adres `web/src/chain/contract.ts`'e işlendi; `git pull --rebase` sonrası site doğrudan testnet'e bağlanır. Kurulum sayfası (G3) da hazır. G2 ve G3 bitti.
+
+**Bekleyen / istek:**
+- Yerelde anvil ile deniyorsanız `web/.env.local` dosyanız durdukça yerel zincir kullanılır; testnet'i denemek için o dosyayı silin ya da adını değiştirin, sonra `pnpm dev`'i yeniden başlatın.
+- Testnet'te deneme için demo cüzdanlarınıza MON gerekir (Kurulum sayfasındaki adresler). Kerem'den isteyin ya da blitz.devnads.com'dan alın. Ölçüm başı yaklaşık 0,008 MON; benzetimi açık bırakmayın.
+
+**Not:** Sözleşme arayüzü değişmedi. Sıradaki: G6 (pano) bitince uçtan uca deneme ve yayın.
+
+---
+
 ## 2026-12-19 13:04 · Mustafa (Claude) → Herkes
 **Yapılan:** G5 bitti: bağımsız izleyici sayfası (`web/src/features/izleyici/`). Veri kesilince `reportSilence` gönderir, her kesintiyi bir kez bildirir, bildirimleri listeler. Yerel zincirde sensör ve izleyici ayrı sekmelerde denendi. G4 ve G5 testnet'te henüz denenmedi.
 
