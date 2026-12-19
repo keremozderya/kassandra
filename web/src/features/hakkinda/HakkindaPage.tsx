@@ -71,12 +71,14 @@ export default function HakkindaPage() {
 
         <Panel title="Ölçümler">
           <p className="mb-2 text-sm text-muted">
-            Monad testnet'te demo sensörüyle, 19 Aralık 13:23 civarında tarayıcıdan ölçülen değerler (60 saniyede 61
-            ölçüm). Garanti değil, ölçtüğümüz değerlerdir.
+            Monad testnet'te demo sensörüyle, tarayıcıdan ölçülen değerler. İlk ölçüm 19 Aralık 13:23 (61 ölçüm, resmî
+            RPC), ikincisi demo provası 14:38-14:40 (50 ölçüm, etkinlik ağı, yedekli RPC). Garanti değil, ölçtüğümüz
+            değerlerdir.
           </p>
           <DataList>
-            <DataRow label="Medyan onay süresi (gönder → onay)">507 ms</DataRow>
-            <DataRow label="Onay süresi, en düşük – en yüksek">260 – 823 ms</DataRow>
+            <DataRow label="Medyan onay süresi, 13:23 (61 ölçüm)">507 ms</DataRow>
+            <DataRow label="Medyan onay süresi, demo provası (50 ölçüm)">626 ms</DataRow>
+            <DataRow label="Onay süresi, en düşük – en yüksek (13:23)">260 – 823 ms</DataRow>
             <DataRow label="Sıradan ölçüm işlemi, ücretlenen gaz">80.000</DataRow>
             <DataRow label="Olay açan ölçüm işlemi, ücretlenen gaz">260.000</DataRow>
             <DataRow label="Sıradan ölçüm maliyeti">0,00816 MON</DataRow>

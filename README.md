@@ -141,6 +141,13 @@ Monad testnet'te, demo sensörüyle ölçülen değerler. 19 Aralık 2026 13:23 
 | İşlem başı maliyet (MON) | sıradan ölçüm 0,00816; olay açan ölçüm 0,02652 (gaz fiyatı 102 gwei) |
 | Testnet denemesinde gönderilen işlem | 68, hepsi başarılı (66 ölçüm, 1 sensör kaydı, 1 kesinti bildirimi) |
 
+İkinci ölçüm, uçtan uca demo provasından: 19 Aralık 2026 14:38-14:40, tarayıcıdan, etkinlik ağından, sitenin yedekli RPC sırasıyla.
+
+| Ölçüm | Değer |
+|---|---|
+| Medyan onay süresi (gönder → onay) | 626 ms (son 50 ölçüm). Süreler iki kümede: hızlı yol 300-650 ms, yedek yol 1,0-1,3 sn |
+| Provada gönderilen ölçüm | 73, hepsi başarılı |
+
 ## Takım
 
 - Kerem: sözleşme, ortak kütüphane, kurulum ve pano sayfaları, yayın

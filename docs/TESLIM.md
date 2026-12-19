@@ -10,7 +10,7 @@
 
 **Başlık iddiası:** İşletme, zincire ulaşmış bir alarmı tek başına kapatamaz ve silemez.
 
-**Neden Monad.** Sensör saniyede bir kayıt gönderir; bu 12 saniyelik bloklarla mümkün değildir. Testnet'te ölçtüğümüz değerler: medyan onay süresi 507 ms (60 saniyede 61 ölçüm), sıradan ölçüm işlemi başına 0,00816 MON; 68 işlemin 68'i başarılı. Garanti vermiyoruz, ölçtüğümüzü söylüyoruz.
+**Neden Monad.** Sensör saniyede bir kayıt gönderir; bu 12 saniyelik bloklarla mümkün değildir. Testnet'te ölçtüğümüz değerler: medyan onay süresi 507 ms (60 saniyede 61 ölçüm, resmî RPC, 13:23) ve uçtan uca demo provasında 626 ms (50 ölçüm, etkinlik ağından, yedekli RPC sırasıyla, 14:38-14:40); sıradan ölçüm işlemi başına 0,00816 MON; iki denemede 68/68 ve 73/73 işlem başarılı. Garanti vermiyoruz, ölçtüğümüzü söylüyoruz.
 
 **Ne değildir.**
 - Gaz dedektörü ya da tahliye sistemi değildir; mevcut sistemin üstüne eklenen bağımsız bir kayıt katmanıdır.
