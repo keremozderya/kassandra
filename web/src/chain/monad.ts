@@ -23,7 +23,8 @@ export const IS_TESTNET = chain.id === monadTestnet.id
  * RPC adresleri. Etkinlik ağında herkes aynı çıkış adresini paylaştığı için resmî adres
  * (testnet-rpc.monad.xyz) ve monadinfra isteklerin çoğunu HTTP 429 ile reddediyor (19 Aralık 14:04: 2/6).
  * drpc sorunsuz cevap veriyor ama eth_sendRawTransactionSync desteklemiyor.
- * ankr'ın ücretsiz eth_call kotası birkaç dakikada doluyor; yalnızca son çare.
+ * ankr'ın ücretsiz eth_call kotası birkaç dakikada doluyor; okumada son çare. İşlem gönderiminde
+ * (eth_sendRawTransactionSync) çalışıyor: 14:11 denemesinde 13 işlemin 13'ü başarılı, medyan 437 ms.
  */
 const DRPC = 'https://monad-testnet.drpc.org'
 const OFFICIAL = 'https://testnet-rpc.monad.xyz'
@@ -34,7 +35,7 @@ const ANKR = 'https://rpc.ankr.com/monad_testnet'
 export const READ_RPC_URLS: readonly string[] = IS_TESTNET ? [DRPC, OFFICIAL, MONADINFRA, ANKR] : [RPC_URL]
 
 /** Makbuzu aynı çağrıda döndüren gönderimi (eth_sendRawTransactionSync) destekleyen adresler. */
-export const SYNC_RPC_URLS: readonly string[] = IS_TESTNET ? [OFFICIAL, MONADINFRA] : [RPC_URL]
+export const SYNC_RPC_URLS: readonly string[] = IS_TESTNET ? [OFFICIAL, MONADINFRA, ANKR] : [RPC_URL]
 
 export const EXPLORER_URL = 'https://testnet.monadvision.com'
 
