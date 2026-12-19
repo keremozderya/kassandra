@@ -257,12 +257,12 @@ Testnet deploy'unda şifreyi Kerem girer.
 ```
 pnpm install
 pnpm dev
-pnpm exec tsc --noEmit
+pnpm typecheck
 pnpm lint
 pnpm build
 ```
 
-**İş bitince asgari kontrol:** sözleşmeye dokunan `forge build`, `forge test`, `forge fmt --check`; arayüze dokunan `pnpm exec tsc --noEmit`, `pnpm lint`, `pnpm build` ve tarayıcıda deneme.
+**İş bitince asgari kontrol:** sözleşmeye dokunan `forge build`, `forge test`, `forge fmt --check`; arayüze dokunan `pnpm typecheck`, `pnpm lint`, `pnpm build` ve tarayıcıda deneme.
 
 **Monad kuralları**
 - Gaz limiti sabit verilir: `forge test --gas-report` ile ölçülen en yüksek değerin 1,25 katı. Monad limit kadar keser.

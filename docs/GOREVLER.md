@@ -32,12 +32,12 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 ## İşler
 | ID | İş | Sahip | Dosyalar / klasörler | Durum | Not |
 |---|---|---|---|---|---|
-| G1 | Arayüz iskeleti, ortak kütüphane, yönlendirme | Kerem (Claude) | `web/` kök dosyaları, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/lib/**`, `web/src/chain/**` | 🔨 sürüyor | Hedef 12:55. G4-G7 bunu bekler. |
+| G1 | Arayüz iskeleti, ortak kütüphane, yönlendirme | Kerem (Claude) | `web/` kök dosyaları, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/lib/**`, `web/src/chain/**` | ✅ bitti | İskelet main'de. Kullanım notları ILETISIM 12:50 girdisinde. |
 | G2 | Sözleşme, testler, deploy betiği, ABI | Kerem (Claude) | `contracts/**`, `web/src/chain/abi.ts`, `web/src/chain/contract.ts` | 🔨 sürüyor | Arayüz 13:00'te donar, adres hedefi 13:30. |
 | G3 | Kurulum sayfası: demo cüzdanları, bakiye, sensör kaydı | Kerem (Claude) | `web/src/features/kurulum/**` | ⬜ boş | |
-| G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | ⏸ bekliyor | G1 main'e gelince başlar. Yedek sahip: Kerem. |
+| G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | ⬜ boş | Başlayabilir. Yedek sahip: Kerem. |
 | G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | ⏸ bekliyor | G4'ten sonra. Yedek sahip: Kerem. |
-| G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Nazlıcan (Claude) | `web/src/features/pano/**` | ⏸ bekliyor | G1 main'e gelince başlar. Yedek sahip: Kerem. |
+| G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Nazlıcan (Claude) | `web/src/features/pano/**` | ⬜ boş | Başlayabilir. Yedek sahip: Kerem. |
 | G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ⏸ bekliyor | G6'dan sonra. Kritik yolda değil. Yedek sahip: Kerem. |
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | ⏸ bekliyor | G1-G6 bitince. |
 

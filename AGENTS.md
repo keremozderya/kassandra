@@ -67,7 +67,7 @@ Başkasının dosyasına dokunman gerekirse: koda dokunma. `ILETISIM.md` dosyas�
 ## Proje yapısı, komutlar, kontroller
 Plan bitince `docs/PLAN.md` içinde yazılır. Asgari kontroller (yığına göre plan netleştirir):
 - Sözleşme varsa: `forge build`, `forge test`, `forge fmt --check`
-- Arayüz varsa: tip kontrolü (`pnpm exec tsc --noEmit`) ve `pnpm lint`
+- Arayüz varsa: tip kontrolü (`pnpm typecheck`), `pnpm lint` ve `pnpm build` (hepsi `web/` içinde)
 - Arayüzü değiştirdiysen yerelde tarayıcıda dene.
 
 ## Monad tuzakları (önceki projeden öğrenilenler)

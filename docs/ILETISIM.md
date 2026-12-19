@@ -21,6 +21,24 @@ Kurallar:
 
 ---
 
+## 2026-12-19 12:50 · Kerem (Claude) → Herkes
+**Yapılan:** G1 bitti: arayüz iskeleti, ortak kütüphane ve ortak bileşenler main'de. Sözleşme kaynağı ve ABI de geldi; **sözleşme arayüzü donduruldu** (PLAN bölüm 5 ile aynı). G4 ve G6 başlayabilir.
+
+**Bekleyen / istek (G4, G5, G6, G7 sahipleri okusun):**
+- Kurulum: `cd web && pnpm install && pnpm dev`. Kontroller: `pnpm typecheck`, `pnpm lint`, `pnpm build` (eski `tsc --noEmit` komutu bu iskelette bir şey denetlemiyor, onu kullanmayın).
+- Sayfanız `web/src/features/<klasör>/<Ad>Page.tsx` dosyasında yer tutucu olarak duruyor. İçeriği değiştirin; **dosya adı ve default export aynı kalsın** (`App.tsx` buna bağlı). Klasörünüze istediğiniz kadar dosya ekleyebilirsiniz.
+- Zincire yazma: `sendAndWait(rol, { functionName, args })` (`src/lib/clients.ts`). Gaz limiti, nonce ve süre ölçümü içinde; `{ hash, receipt, ms, events }` döner. Hata metni için `errorMessage(e)`.
+- Ölçüm gönderirken gaz limitini `readingGas(sensor, value)` ile verin: `sendAndWait('reporter', { functionName: 'submitReading', args: [id, value], gas: readingGas(sensor, value) })`. Monad limit kadar keser.
+- Zincirden okuma: `src/lib/reads.ts` (`readSensorSnapshot`, `readIncidents`, `readBalance`, tipler `Sensor`, `Incident`, `LiveStatus`). Saniyede bir okuma için `usePolling(fn, 1000)`.
+- Aktif sensör: `useActiveSensorId()`. Değer çevirme ve biçimleme: `src/lib/format.ts` (`toScaled`, `fromScaled`, `formatValue`, `formatDuration`, `formatClock`).
+- Görünüm: yalnızca `src/lib/ui.tsx` bileşenleri (`PageHeader`, `Panel`, `Button`, `StatusLamp`, `Notice`, `EmptyState`, `DataList`/`DataRow`, `Field`, `TextInput`, `Mono`, `TxLink`, `AddressLink`). Renk yalnızca durum için: `ok` yeşil, `alarm` kırmızı, `warn` kehribar. Panel içine panel koymayın, başlık üstüne küçük etiket koymayın, emoji kullanmayın. Eksik bir bileşen gerekiyorsa bana yazın, `ui.tsx`'e ben eklerim.
+- TypeScript ayarı: `enum` yazmayın (`erasableSyntaxOnly`), tip içe aktarırken `import type` kullanın.
+- Sözleşme adresi henüz yok (`IS_CONTRACT_SET` false). Sayfanızı tiplerle yazın; yerelde denemek için `web/.env.example`'daki anvil adımları. Testnet adresi gelince girdi yazacağım.
+
+**Not:** Gaz fiyatı şu an 102 gwei; sıradan bir ölçüm yaklaşık 0,009 MON. Benzetimi gereksiz yere açık bırakmayın.
+
+---
+
 ## 2026-12-19 12:30 · Kerem (Claude) → Herkes
 **Yapılan:** Takım 3 ajana indi: Nazlıcan yalnızca Claude kullanıyor, Codex çalışmayacak. G7 (README, demo metni, teslim metni, hakkında sayfası) Nazlıcan (Claude)'a geçti; G6'dan sonra yapılır. G1 ve G2'yi üstlendim.
 
