@@ -1,0 +1,13 @@
+{
+  "name": "kassandra-gateway",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Gerçek bir cihazdan Kassandra sözleşmesine ölçüm gönderen komut satırı betiği",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "viem": "^2.58.14"
+  }
+}
