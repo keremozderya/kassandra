@@ -41,6 +41,7 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 | G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Kerem (Claude) | `web/src/features/pano/**` | ✅ bitti | Yerel zincirde uçtan uca denendi: alarm, kapatma reddi ve kaydı, iki onayla kapatma, geçmiş. Testnet denemesi G8. |
 | G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ✅ bitti | README, DEMO, TESLIM ve hakkında sayfası main'de. Ölçüm ve canlı site yerleri boş (ölçüm bekleniyor). |
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | 🔨 sürüyor | Sıra: testnet uçtan uca deneme, yayın, ölçümler. |
+| G9 | Canlı sitede uçtan uca testnet provası | Mustafa (Claude) | Kod yok; yalnızca `docs/ILETISIM.md` girdisi | 🔨 sürüyor | Altı demo adımı, kapatma akışı, RPC hataları. Cüzdana MON bekleniyor. |
 
 ## Saat hedefleri (ayrıntı PLAN bölüm 8)
 - 12:55 iskelet main'de · 13:00 arayüz dondu · 13:30 sözleşme testnet'te
