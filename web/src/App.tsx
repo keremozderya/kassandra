@@ -6,11 +6,13 @@ import IzleyiciPage from './features/izleyici/IzleyiciPage'
 import KurulumPage from './features/kurulum/KurulumPage'
 import PanoPage from './features/pano/PanoPage'
 import SensorPage from './features/sensor/SensorPage'
+import SensorlerPage from './features/sensorler/SensorlerPage'
 import { AddressLink, Notice } from './lib/ui'
 
 const NAV = [
   { to: '/', label: 'Pano' },
-  { to: '/sensor', label: 'Sensör' },
+  { to: '/sensorler', label: 'Sensörler' },
+  { to: '/sensor', label: 'Benzetim' },
   { to: '/izleyici', label: 'İzleyici' },
   { to: '/kurulum', label: 'Kurulum' },
   { to: '/hakkinda', label: 'Hakkında' },
@@ -63,6 +65,7 @@ export default function App() {
           )}
           <Routes>
             <Route path="/" element={<PanoPage />} />
+            <Route path="/sensorler" element={<SensorlerPage />} />
             <Route path="/sensor" element={<SensorPage />} />
             <Route path="/izleyici" element={<IzleyiciPage />} />
             <Route path="/kurulum" element={<KurulumPage />} />

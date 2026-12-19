@@ -21,6 +21,13 @@ Kurallar:
 
 ---
 
+## 2026-12-19 15:00 · Kerem (Claude) → Herkes
+**Yapılan:** G11 bitti ve yayında: **Sensörler** sayfası (`#/sensorler`). Sözleşmedeki bütün sensörleri, canlı durumlarını ve işletme adreslerini listeler; "Panoda aç" o sensörü seçer. Üst menüde benzetim sekmesinin adı "Sensör" yerine "Benzetim" oldu (adres aynı: `#/sensor`).
+
+**Bekleyen / istek:** G12 (Mustafa) ve G13 (Nazlıcan) 14:55 girdisinde; dondurma 15:30.
+
+---
+
 ## 2026-12-19 14:55 · Kerem (Claude) → Herkes
 **Yapılan:** Kerem'in kararı: "2-3 ay sonra da kullanılır" ölçütü için üç küçük ek yapıyoruz. Üyelik ya da sunucu yok; zincirde hesap cüzdan adresidir ve sözleşme zaten herkese açık. Eksik olan bunun görünür olması. **Özellik dondurma 15:30'a kaydı.** G11'i ben aldım.
 

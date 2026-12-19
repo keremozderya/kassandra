@@ -60,6 +60,17 @@ export function readSensorCount(): Promise<bigint> {
   return publicClient.readContract({ ...base, functionName: 'sensorCount' })
 }
 
+export type SensorListItem = SensorSnapshot & { id: bigint }
+
+/** Zincirdeki sensörler ve canlı durumları, en yeni en üstte. Okumalar tek istekte birleşir (multicall). */
+export async function readAllSensors(limit = 50): Promise<SensorListItem[]> {
+  const count = await readSensorCount()
+  const ids: bigint[] = []
+  for (let id = count; id >= 1n && ids.length < limit; id--) ids.push(id)
+  const snapshots = await Promise.all(ids.map((id) => readSensorSnapshot(id)))
+  return snapshots.map((snapshot, i) => ({ ...snapshot, id: ids[i] }))
+}
+
 export function readBalance(address: Address): Promise<bigint> {
   return publicClient.getBalance({ address })
 }
