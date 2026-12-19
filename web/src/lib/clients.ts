@@ -12,15 +12,14 @@ import {
   type TransactionReceipt,
 } from 'viem'
 import { OPEN_ALARM_ADDRESS, openAlarmAbi } from '../chain/contract'
-import { chain, FALLBACK_RPC_URLS, RPC_URL } from '../chain/monad'
+import { chain, READ_RPC_URLS, WRITE_RPC_URLS } from '../chain/monad'
 import { getBurnerAccount, type Role } from './burner'
 
 /**
- * Birincil RPC, ardından yedekler. Her adres tek kez denenir (kendi içinde yeniden deneme yok);
+ * Verilen sıradaki RPC adreslerini dener. Her adres tek kez denenir (kendi içinde yeniden deneme yok);
  * hata ya da istek sınırı olursa sıradaki adrese geçilir.
  */
-function makeTransport() {
-  const urls = [RPC_URL, ...FALLBACK_RPC_URLS]
+function makeTransport(urls: readonly string[]) {
   return fallback(
     urls.map((url) => http(url, { retryCount: 0, timeout: 6_000 })),
     { retryCount: 1 },
@@ -33,7 +32,7 @@ function makeTransport() {
  */
 export const publicClient = createPublicClient({
   chain,
-  transport: makeTransport(),
+  transport: makeTransport(READ_RPC_URLS),
   pollingInterval: 250,
   batch: { multicall: { wait: 16 } },
 })
@@ -97,7 +96,7 @@ let syncSupported = true
 let feeCache: { at: number; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint } | null = null
 
 function makeWallet(role: Role) {
-  return createWalletClient({ account: getBurnerAccount(role), chain, transport: makeTransport() })
+  return createWalletClient({ account: getBurnerAccount(role), chain, transport: makeTransport(WRITE_RPC_URLS) })
 }
 
 function walletFor(role: Role) {

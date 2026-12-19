@@ -19,14 +19,26 @@ export const chain =
 
 export const IS_TESTNET = chain.id === monadTestnet.id
 
-/**
- * Yedek RPC adresleri (yalnızca testnet). Birincil adres istek sınırına takılırsa (HTTP 429)
- * ya da cevap vermezse sıradaki denenir. Etkinlik ağında herkes aynı çıkış adresini paylaştığı
- * için birincil adresin sınırı çabuk doluyor.
+/*
+ * RPC adresleri. Etkinlik ağında herkes aynı çıkış adresini paylaştığı için resmî adres
+ * (testnet-rpc.monad.xyz) isteklerin çoğunu HTTP 429 ile reddediyor; bu yüzden sıranın başında değil.
+ * Sıradaki adres, önceki hata verirse ya da cevap vermezse denenir. 19 Aralık 14:04 ölçümü:
+ * ankr ve drpc 6/6 başarılı, resmî adres ve monadinfra 2/6.
  */
-export const FALLBACK_RPC_URLS: readonly string[] = IS_TESTNET
-  ? ['https://rpc-testnet.monadinfra.com', 'https://monad-testnet.drpc.org', 'https://rpc.ankr.com/monad_testnet']
-  : []
+const ANKR = 'https://rpc.ankr.com/monad_testnet'
+const DRPC = 'https://monad-testnet.drpc.org'
+const OFFICIAL = 'https://testnet-rpc.monad.xyz'
+const MONADINFRA = 'https://rpc-testnet.monadinfra.com'
+
+/** Okuma sırası. */
+export const READ_RPC_URLS: readonly string[] = IS_TESTNET ? [ANKR, DRPC, OFFICIAL, MONADINFRA] : [RPC_URL]
+
+/**
+ * Yazma sırası. drpc sona alındı: eth_sendRawTransactionSync desteklemiyor,
+ * oraya düşülürse işlem gönder-sonra-bekle yoluna geçer (bkz. lib/clients.ts).
+ */
+export const WRITE_RPC_URLS: readonly string[] = IS_TESTNET ? [ANKR, OFFICIAL, MONADINFRA, DRPC] : [RPC_URL]
+
 export const EXPLORER_URL = 'https://testnet.monadvision.com'
 
 export function txUrl(hash: string): string {
