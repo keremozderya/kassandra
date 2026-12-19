@@ -31,6 +31,10 @@ const SLIDER_MAX = 3
 const PRESET_SAFE = 0.4
 const PRESET_DANGER = 2
 
+const RAMP_STEPS = 7
+const RAMP_HIGH = 1.6
+const RAMP_LOW = 0.4
+
 type SentReading = {
   n: number
   value: bigint
@@ -38,6 +42,14 @@ type SentReading = {
   ms: number
   at: number
   safe: boolean
+}
+
+/** Başlangıçtan hedefe yumuşak geçiş: yavaş başlar, ortada hızlanır, hedefte yavaşlar. Son adım tam hedeftir. */
+function rampValues(from: number, to: number): number[] {
+  return Array.from({ length: RAMP_STEPS }, (_, i) => {
+    const t = (i + 1) / RAMP_STEPS
+    return Math.round((from + (to - from) * t * t * (3 - 2 * t)) * 100) / 100
+  })
 }
 
 function median(values: number[]): number | null {
@@ -87,6 +99,7 @@ function Simulator(props: { sensorId: bigint }) {
   const [failed, setFailed] = useState(0)
   const [lastError, setLastError] = useState<string | null>(null)
   const [stoppedByErrors, setStoppedByErrors] = useState(false)
+  const [rampTarget, setRampTarget] = useState<number | null>(null)
 
   // Zamanlayıcı içinden güncel değerlere erişmek için.
   const valueRef = useRef(value)
@@ -94,6 +107,8 @@ function Simulator(props: { sensorId: bigint }) {
   const counterRef = useRef(0)
   const failuresRef = useRef(0)
   const busyRef = useRef(false)
+  /** Senaryonun kalan adımları. Her gönderimde bir adım ilerler; böylece hiçbir adım atlanmaz. */
+  const rampRef = useRef<number[]>([])
 
   const snapshot = usePolling(() => readSensorSnapshot(sensorId), 1000)
   const sensor = snapshot.data?.sensor
@@ -112,6 +127,12 @@ function Simulator(props: { sensorId: bigint }) {
       const current = sensorRef.current
       if (busyRef.current || !current) return
       busyRef.current = true
+      const step = rampRef.current.shift()
+      if (step !== undefined) {
+        valueRef.current = step
+        setValue(step)
+        if (rampRef.current.length === 0) setRampTarget(null)
+      }
       const scaled = toScaled(valueRef.current)
       const n = ++counterRef.current
       try {
@@ -133,6 +154,8 @@ function Simulator(props: { sensorId: bigint }) {
         setFailed((f) => f + 1)
         setLastError(errorMessage(e))
         if (failuresRef.current >= MAX_FAILURES_IN_A_ROW) {
+          rampRef.current = []
+          setRampTarget(null)
           setRunning(false)
           setStoppedByErrors(true)
         }
@@ -149,7 +172,29 @@ function Simulator(props: { sensorId: bigint }) {
   const start = () => {
     failuresRef.current = 0
     setStoppedByErrors(false)
+    cancelRamp()
     setRunning(true)
+  }
+
+  const cancelRamp = () => {
+    rampRef.current = []
+    setRampTarget(null)
+  }
+
+  const stop = () => {
+    cancelRamp()
+    setRunning(false)
+  }
+
+  /** Sürgü ve hazır değerler: süren senaryoyu keser. */
+  const setManually = (next: number) => {
+    cancelRamp()
+    setValue(next)
+  }
+
+  const startRamp = (target: number) => {
+    rampRef.current = rampValues(value, target)
+    setRampTarget(target)
   }
 
   const reporterAddress = getBurnerAddress('reporter')
@@ -192,7 +237,7 @@ function Simulator(props: { sensorId: bigint }) {
                 max={SLIDER_MAX}
                 step={0.01}
                 value={value}
-                onChange={(e) => setValue(Number(e.target.value))}
+                onChange={(e) => setManually(Number(e.target.value))}
                 className="block w-full"
                 aria-valuetext={formatValue(scaledValue)}
               />
@@ -210,7 +255,7 @@ function Simulator(props: { sensorId: bigint }) {
 
           <div className="mt-6 flex flex-wrap gap-3">
             {running ? (
-              <Button variant="danger" onClick={() => setRunning(false)}>
+              <Button variant="danger" onClick={stop}>
                 Durdur
               </Button>
             ) : (
@@ -218,9 +263,23 @@ function Simulator(props: { sensorId: bigint }) {
                 Başlat
               </Button>
             )}
-            <Button onClick={() => setValue(PRESET_SAFE)}>Normal ({PRESET_SAFE.toFixed(2).replace('.', ',')})</Button>
-            <Button onClick={() => setValue(PRESET_DANGER)}>Tehlike ({PRESET_DANGER.toFixed(2).replace('.', ',')})</Button>
+            <Button onClick={() => setManually(PRESET_SAFE)}>Normal ({PRESET_SAFE.toFixed(2).replace('.', ',')})</Button>
+            <Button onClick={() => setManually(PRESET_DANGER)}>Tehlike ({PRESET_DANGER.toFixed(2).replace('.', ',')})</Button>
           </div>
+
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Button onClick={() => startRamp(RAMP_HIGH)} disabled={!running || rampTarget === RAMP_HIGH || value >= RAMP_HIGH}>
+              Kademeli yükselt ({formatValue(toScaled(RAMP_HIGH))})
+            </Button>
+            <Button onClick={() => startRamp(RAMP_LOW)} disabled={!running || rampTarget === RAMP_LOW || value <= RAMP_LOW}>
+              Kademeli düşür ({formatValue(toScaled(RAMP_LOW))})
+            </Button>
+          </div>
+          <p className="mt-2 text-sm text-muted">
+            {rampTarget !== null
+              ? `Değer ${formatValue(toScaled(rampTarget))} hedefine ${RAMP_STEPS} ölçümde ilerliyor.`
+              : `Kademeli geçiş ${RAMP_STEPS} ölçüm sürer ve yalnızca gönderim açıkken çalışır.`}
+          </p>
 
           <div className="mt-5 grid gap-3">
             {wrongReporter ? (
