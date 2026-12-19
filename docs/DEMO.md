@@ -19,4 +19,4 @@ Hazırlık (kayıttan önce):
 Notlar:
 - Adım 4'te sensör en az 10 saniye (demo sensörünün sessizlik süresi) durmalı. Süre kısa kalırsa izleyici bildirim göndermez.
 - Adım 5'te kapatma için beş art arda güvenli ölçüm gerekir. Çekimde bu bekleme kesilebilir; anlatımda "beş ölçüm sonra" denir.
-- Ölçülen onay süresi ve işlem maliyeti adım 1'de tek cümleyle söylenir: "Testnet'te medyan onay süresini 507 milisaniye ölçtük; bir ölçüm 0,008 MON tutuyor."
+- Ölçülen onay süresi ve işlem maliyeti adım 1'de tek cümleyle söylenir: "Testnet'te medyan onay süresini 507 milisaniye ölçtük; bir ölçüm yaklaşık 0,008 MON tutuyor." (Ölçülen değerler Mustafa'nın 13:23 girdisinde: medyan 507 ms, sıradan ölçüm 0,00816 MON.)

@@ -96,7 +96,7 @@ Yerel zincirde denemek için `web/.env.example` dosyasındaki adımlara bakın.
 
 ## Ölçümler
 
-Monad testnet'te, demo sensörüyle ölçülen değerler:
+Monad testnet'te, demo sensörüyle ölçülen değerler. 19 Aralık 2026 13:23 civarında tarayıcıdan, resmî RPC (`testnet-rpc.monad.xyz`) ile alındı; onay süresi gönderimden makbuza kadardır. Site sonradan başka RPC adreslerine geçti; süre değişebilir.
 
 | Ölçüm | Değer |
 |---|---|
