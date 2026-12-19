@@ -9,6 +9,9 @@ süresi (sensör kaydı ve sayfaların yüklenmesi) kırpılır.
 - `record.mjs`: tarayıcıyı sürer. Video için ayrı bir sensör kaydeder (sessizlik sınırı 6 sn, kapatma için
   3 güvenli ölçüm; kesmesiz çekim 90 saniyeye sığsın diye), adımları sırayla oynatır, her adımın gerçekten
   gerçekleştiğini ekrandan doğrular ve `timeline.json` yazar.
+- `score.mjs`: müziği ve ses efektlerini sentezler (hazır kayıt ya da örnek yok) ve `timeline.json`'daki anlara oturtur:
+  saat tıkları, 18:09'dan sonra mutlak sessizlik, eşik aşımında bip, rette alçak vuruş, kapanışta çanlar.
+  Sensör veri gönderirken saniyelik bir nabız çalar; sensör susunca nabız da kesilir.
 - `convert.mjs`: kaydı 30 fps H.264 MP4'e çevirir ve denetim için kareler çıkarır.
 
 ## Çalıştırma
@@ -30,4 +33,4 @@ Bir çekim yaklaşık 45 işlem gönderir (yaklaşık 0,5 MON).
 
 Amasra bölümündeki tarih, saatler (18:05, 18:09), iki ölçüm değeri (%1,55, %1,69) ve can kaybı sayısı
 basına yansıyan bilirkişi raporu haberlerine dayanır (DHA). Ara ölçüm değeri, yorum ya da "bu ürün olsaydı
-önlenirdi" iması yoktur. Video sessizdir; ses ve yapay görüntü kullanılmamıştır.
+önlenirdi" iması yoktur. Müzik ve efektler `score.mjs` ile sentezlenmiştir; yapay görüntü kullanılmamıştır.
