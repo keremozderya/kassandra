@@ -66,7 +66,7 @@ Sensör saniyede bir ölçüm gönderir. Bunu 12 saniyelik bloklu bir zincirde y
 
 ## Bir işletme bugün nasıl kullanır
 
-Üyelik, sunucu ya da izin yoktur. Zincirde hesap, cüzdan adresidir. Sözleşme her işletmeye açıktır; sensörü kaydeden adres o sensörün işletmesidir ve yönetici yoktur. Aşağıdakilerin hepsi bugün Monad testnet'te çalışır.
+Üyelik, sunucu ya da izin yoktur. Zincirde hesap, cüzdan adresidir. Sözleşme her işletmeye açıktır; sensörü kaydeden adres o sensörün işletmesidir ve yönetici yoktur. Site üzerinden yapılan adımların hepsi bugün Monad testnet'te çalışır.
 
 1. **Siteyi aç:** https://keremozderya.github.io/kassandra/ → **Kurulum**. Tarayıcı işletme, temsilci, sensör ve izleyici için ayrı cüzdanlar üretir. Bu cüzdanlar o tarayıcıya ve site adresine bağlıdır.
 2. **Temsilcinin adresini al:** Bağımsız temsilci (işçi temsilcisi, müfettiş) siteyi **kendi cihazında** açar ve Kurulum'daki Temsilci adresini işletmeye iletir. Onay anahtarı temsilcinin cihazında kalır, işletmenin eline geçmez.
@@ -74,7 +74,7 @@ Sensör saniyede bir ölçüm gönderir. Bunu 12 saniyelik bloklu bir zincirde y
 4. **Sensörü kaydet:** Ad, birim, güvenli aralık, sessizlik süresi ve kapatma için gereken güvenli ölçüm sayısı girilir. "Temsilci adresi" alanına temsilcinin ilettiği adres yazılır. **İşletme olarak kaydet** ile sözleşmeye yazılır ve sensör numarası çıkar.
 5. **Veriyi gönder:** İki yol var:
    - **Benzetim** sayfası (demo için).
-   - `tools/gateway/` altındaki komut satırı betiği. Gerçek bir sensör okuyucusunun çıktısı bu betiğe bağlanabilir. Betik anahtarı yalnızca ortam değişkeninden okur. Kurulum ayrıntıları o klasörün README'sinde.
+   - `tools/gateway/` altındaki komut satırı betiği. Gerçek bir sensör okuyucusunun çıktısı bu betiğe bağlanabilir. Betik anahtarı yalnızca ortam değişkeninden okur. Kurulum ayrıntıları o klasörün README'sinde. Betik yerel zincirde denendi; testnet'te ölçüm gönderimi ve gerçek donanım bağlantısı henüz denenmedi.
    - Kayıtta "Sensör (gönderici) adresi" olarak hangi anahtar yazıldıysa yalnızca o veri gönderebilir.
 6. **İzle ve kapat:**
    - Herkes **Pano**'da ya da **Sensörler** sayfasında durumu canlı izler.
