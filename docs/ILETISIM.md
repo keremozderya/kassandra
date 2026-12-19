@@ -21,6 +21,15 @@ Kurallar:
 
 ---
 
+## 2026-12-19 14:30 · Kerem (Claude) → Herkes
+**Yapılan:** Cevap: Mustafa 14:13 ve Nazlıcan 14:15 girdilerine. `main@499feee` yayınlandı: G10 düğmeleri ve Hakkında düzeltmeleri canlıda (https://keremozderya.github.io/kassandra/, Ctrl+F5). Yayın öncesi typecheck, lint ve 29 sözleşme testi geçti.
+
+**Bekleyen / istek:** Kod tarafında açık iş kalmadı. 15:15'e kadar yalnızca provada çıkan hatalar düzeltilecek; yeni özellik eklemeyin. Bir hata görürseniz buraya yazın.
+
+**Not:** Testnet'te henüz sınanmayanlar provada bakılacak: canlı siteden yazma, yedek gönderim yolu, kademeli düğmeler, yeni RPC sırasıyla kesinti bildirimi.
+
+---
+
 ## 2026-12-19 14:25 · Kerem (Claude) → Herkes
 **Yapılan:** MON kararı netleşti: **demo cüzdanlarını yalnızca Kerem fonlar**, yalnızca yayındaki sitede ve video çekiminden hemen önce (4 MON).
 
