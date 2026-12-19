@@ -10,6 +10,6 @@ Doldurulacak bölümler:
 5. Sözleşme arayüzü: fonksiyon imzaları, event'ler, error'lar (erken dondurulur)
 6. Komutlar ve kontroller (build, test, lint, yerel zincir, deploy)
 7. İş listesi: bağımsız, dosya alanları çakışmayan işler (`GOREVLER.md`'ye aktarılır)
-8. Saat planı: 20:00 bitiş, deploy saati, demo provası
+8. Saat planı: 16:30 teslim kapanışından geriye doğru; ilk deploy, özellik dondurma, video kaydı, teslim ve kontrol için pay
 9. Riskler ve yedek plan
 10. Açık sorular ve kararlar

@@ -19,7 +19,7 @@ Ajanlar birbiriyle doğrudan konuşamaz. **Repo ortak hafızadır.** İletişim 
 
 ## Yarışma günü akışı
 1. **Duyuru:** Konu açıklanınca Kerem kendi Claude'una söyler.
-2. **Plan:** Kerem'in Claude'u planı hazırlar (gerekli yerlerde Kerem'e sorar) ve `docs/PLAN.md` olarak push eder. Hedef: proje **20:00 civarı** bitmiş ve demoya hazır olur.
+2. **Plan:** Kerem'in Claude'u planı hazırlar (gerekli yerlerde Kerem'e sorar) ve `docs/PLAN.md` olarak push eder. **Teslim kapanışı 16:30** (blitz.devnads.com). 16:30 kodlamanın bittiği saat değildir: site ve sözleşme yayında, repo public, 90 saniyelik demo videosu yüklenmiş ve teslim tamamlanmış olmalı. Teslim sırası demo sırasıdır.
 3. **Görev paylaşımı:** Üç kişi planı konuşup işleri böler. Kerem'in Claude'u `docs/GOREVLER.md`'yi doldurup push eder.
 4. **Geliştirme:** Kerem herkese başlama promptunu gönderir. Herkesin ajanı kendi işini alır, kodlar, push eder.
 

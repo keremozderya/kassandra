@@ -13,7 +13,7 @@ Bu dosya Kerem'in yeni Claude oturumu içindir. Önce bunu, sonra `AGENTS.md` do
 ## Kerem'in istediği akış
 1. Konu açıklanınca Kerem sana söyler.
 2. **Planı Fable 5.2'ye yaptır:** `Agent` aracını `model: "fable"` ile çalıştır. Konuyu, takımı (3 kişi, 4 ajan: 3 Claude + 1 Codex), süreyi ve `docs/PLAN.md` şablonundaki bölümleri brief'e yaz. Fable'ın taslağını Kerem'e özetle. Kapsam, yığın gibi kararları ve belirsiz noktaları Kerem'e sor (`AskUserQuestion`).
-3. Proje **20:00 civarı** bitmiş ve demoya hazır olmalı. Saat planını buna göre kur; deploy ve demo provası için pay bırak.
+3. **Teslim kapanışı 16:30.** O saatte site ve sözleşme yayında, repo public, 90 saniyelik video yüklenmiş ve teslim yapılmış olmalı. Saat planını 16:30'dan geriye kur; deploy, video kaydı ve teslim için pay bırak.
 4. Plan kesinleşince `docs/PLAN.md` dosyasını doldur, commit et ve push et.
 5. Kerem üç kişiyle görev paylaşımını yapar. Kararı sana söyler. Sen `docs/GOREVLER.md` dosyasını doldurursun (sahip, dosya alanları; alanlar çakışmasın) ve push edersin.
 6. Kerem'e arkadaşlarına gönderilecek **başlama promptunu** ver (aşağıda). Sonra Kerem'in kendi payına düşen işlerde çalış.
