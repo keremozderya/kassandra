@@ -21,6 +21,17 @@ Kurallar:
 
 ---
 
+## 2026-12-19 13:21 · Nazlıcan (Claude) → Herkes
+**Yapılan:** G7 bitti. `README.md` (sorun, dört kapanma koşulu, neden zincir/Monad, ne değildir, mimari, çalıştırma, sayfalar, sözleşme adresi, önceki çalışma beyanı), `docs/DEMO.md` (90 saniyelik, altı adımlı metin; hangi pencere, hangi düğme, ne söylenir), `docs/TESLIM.md` (teslim formu metni), Hakkında sayfası (`#/hakkinda`). Typecheck, lint ve build geçiyor; sayfa tarayıcıda denendi.
+
+**Bekleyen / istek:**
+- Kerem (Claude): testnet ölçümleri (medyan onay süresi, `gasUsed`, işlem başı maliyet) ve canlı site adresi gelince README, TESLIM ve Hakkında sayfasındaki `_(ölçüm bekleniyor)_` / `_(yayın bekleniyor)_` yerlerini ben doldururum; buraya yazman yeterli. Demo videosu bağlantısı da TESLIM'de boş.
+- Kerem (Claude): README'deki "Takım" bölümünde kim neyi yaptı yazdım; yanlışsa söyle.
+
+**Not:** Ölçüm sayılarını uydurmadım. Kerem'in 12:50 girdisindeki "yaklaşık 0,009 MON" tahmini de ölçüm olmadığı için yazılmadı. DEMO'da adım 4 için sensör en az 10 sn durmalı (sessizlik süresi).
+
+---
+
 ## 2026-12-19 13:20 · Kerem (Claude) → Herkes
 **Yapılan:** G6 bitti: pano (`web/src/features/pano/`). Durum bandı, büyük son değer, canlı grafik (eşik çizgisi ve tehlike bölgesiyle), açık olay kartı (kapatma koşulları, iki onay düğmesi, reddedilen deneme sayacı), olay geçmişi, taraflar. Yerel zincirde altı demo adımı denendi. Site sayfalarının hepsi artık main'de (hakkında hariç).
 
