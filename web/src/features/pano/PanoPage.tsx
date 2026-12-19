@@ -7,6 +7,7 @@ import { formatClock, formatDuration, formatValue } from '../../lib/format'
 import {
   isSafeValue,
   readIncidents,
+  readSensorCount,
   readSensorSnapshot,
   REJECT_REASONS,
   type IncidentWithId,
@@ -35,25 +36,43 @@ const MAX_POINTS = 120
 type ActionResult = { tone: Tone; text: string; hash?: string }
 
 export default function PanoPage() {
-  const [sensorId] = useActiveSensorId()
+  const [sensorId, setSensorId] = useActiveSensorId()
+  const count = usePolling(readSensorCount, 5000, IS_CONTRACT_SET && sensorId === null)
+
+  // İlk ziyaret: sensör seçilmemişse en son kaydedilen sensör açılır; ziyaretçi boş ekran görmez.
+  useEffect(() => {
+    if (sensorId === null && count.data !== undefined && count.data > 0n) setSensorId(count.data)
+  }, [sensorId, count.data, setSensorId])
 
   if (!IS_CONTRACT_SET) {
     return <PageHeader title="Pano" description="Sözleşme adresi ayarlanınca sensörün canlı durumu burada görünür." />
   }
   if (sensorId === null) {
+    if (count.data === undefined || count.data > 0n) {
+      return (
+        <>
+          <PageHeader title="Pano" />
+          {count.error ? (
+            <Notice tone="alarm">Sözleşme okunamadı: {errorMessage(count.error)}</Notice>
+          ) : (
+            <Notice>Sensörler zincirden okunuyor.</Notice>
+          )}
+        </>
+      )
+    }
     return (
       <>
         <PageHeader title="Pano" />
         <EmptyState
-          title="Henüz sensör seçilmedi"
+          title="Henüz kayıtlı sensör yok"
           action={
             <Link to="/kurulum" className="underline decoration-line-strong hover:decoration-ink">
               Kurulum sayfasına git
             </Link>
           }
         >
-          Pano bir sensörün canlı durumunu, açık olayını ve olay geçmişini gösterir. Önce Kurulum sayfasında bir
-          sensör kaydet ya da var olan bir sensör numarasını seç.
+          Pano bir sensörün canlı durumunu, açık olayını ve olay geçmişini gösterir. İlk sensörü Kurulum sayfasında
+          kaydedebilirsin.
         </EmptyState>
       </>
     )
@@ -196,6 +215,7 @@ function StatusBand({ sensor, live }: { sensor: Sensor; live: LiveStatus }) {
             {hasReading ? ` (${formatClock(sensor.lastReadingAt)})` : ''}. Sessizlik sınırı{' '}
             {formatDuration(sensor.silenceAfter)}.
           </p>
+          <SilenceMeter seconds={Number(live.secondsSinceLastReading)} limit={sensor.silenceAfter} />
         </div>
         <div className="md:text-right">
           <div className="text-sm text-muted">Son değer</div>
@@ -205,12 +225,78 @@ function StatusBand({ sensor, live }: { sensor: Sensor; live: LiveStatus }) {
             </span>
             <span className="text-lg text-muted">{sensor.unit}</span>
           </div>
+          {hasReading ? <ThresholdGauge sensor={sensor} /> : null}
           <div className="tabular mt-2 text-sm text-muted">
             Üst eşik {formatValue(sensor.maxValue)} · {sensor.readingCount.toString()} ölçüm
           </div>
         </div>
       </div>
     </Panel>
+  )
+}
+
+/** Değerin güvenli aralığa göre yeri. Dikey çizgi üst eşiktir; dolgu eşiği geçince kırmızıya döner. */
+function ThresholdGauge({ sensor }: { sensor: Sensor }) {
+  const span = Number(sensor.maxValue - sensor.minValue) || 1
+  const lo = Number(sensor.minValue)
+  const hi = Number(sensor.maxValue) + span * 2
+  const clamp = (v: number) => Math.min(100, Math.max(0, ((v - lo) / (hi - lo)) * 100))
+  const value = clamp(Number(sensor.lastValue))
+  const threshold = clamp(Number(sensor.maxValue))
+  const safe = isSafeValue(sensor, sensor.lastValue)
+  return (
+    <div className="relative mt-3 ml-auto h-2 w-full max-w-72 rounded-full bg-canvas/70" aria-hidden="true">
+      <div
+        className={`h-full rounded-full transition-[width] duration-200 ${safe ? 'bg-ok' : 'bg-alarm'}`}
+        style={{ width: `${Math.max(value, 2)}%` }}
+      />
+      <div className="absolute -top-1 h-4 w-px bg-ink" style={{ left: `${threshold}%` }} />
+    </div>
+  )
+}
+
+/** Son veriden bu yana geçen sürenin sessizlik sınırına oranı. Dolduğunda sensör "sessiz" sayılır. */
+function SilenceMeter({ seconds, limit }: { seconds: number; limit: number }) {
+  const ratio = Math.min(1, seconds / limit)
+  return (
+    <div
+      className="mt-2 h-1.5 w-full max-w-72 rounded-full bg-canvas/70"
+      role="progressbar"
+      aria-label="Sessizlik sınırına kalan"
+      aria-valuemin={0}
+      aria-valuemax={limit}
+      aria-valuenow={Math.min(seconds, limit)}
+    >
+      <div
+        className={`h-full rounded-full transition-[width] duration-200 ${ratio >= 1 ? 'bg-warn' : 'bg-muted'}`}
+        style={{ width: `${ratio * 100}%` }}
+      />
+    </div>
+  )
+}
+
+/** Demonun ana anı: işletmenin tek başına kapatma denemesi reddedilir ve bu kayıt silinemez. */
+function RejectedAttempts({ count }: { count: number }) {
+  if (count === 0) {
+    return <p className="mt-4 text-sm text-muted">Reddedilen kapatma denemesi yok.</p>
+  }
+  return (
+    <p className="mt-4 rounded border border-alarm/70 bg-canvas/60 px-4 py-3">
+      <span className="tabular font-semibold text-alarm">{count} kapatma denemesi reddedildi.</span>{' '}
+      <span className="text-sm text-muted">Her deneme zincirde kayıtlı; silinemez.</span>
+    </p>
+  )
+}
+
+/** Küçük sayılar için parçalı ilerleme: kaç güvenli ölçüm doldu. */
+function Segments({ filled, total }: { filled: number; total: number }) {
+  if (total > 12) return null
+  return (
+    <span className="ml-1 inline-flex gap-1" aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} className={`h-1.5 w-4 rounded-full ${i < filled ? 'bg-ok' : 'bg-line-strong'}`} />
+      ))}
+    </span>
   )
 }
 
@@ -273,21 +359,19 @@ function OpenIncident(props: {
           </DataRow>
           <DataRow label="İşletme onayı">{incident.operatorApproved ? 'Verdi' : 'Vermedi'}</DataRow>
           <DataRow label="Temsilci onayı">{incident.representativeApproved ? 'Verdi' : 'Vermedi'}</DataRow>
-          <DataRow label="Reddedilen kapatma denemesi">
-            <span className={incident.rejectedCloseAttempts > 0 ? 'font-semibold text-alarm' : ''}>
-              {incident.rejectedCloseAttempts}
-            </span>
-          </DataRow>
         </DataList>
       ) : (
         <p className="text-muted">Olay ayrıntıları okunuyor.</p>
       )}
+
+      {incident ? <RejectedAttempts count={incident.rejectedCloseAttempts} /> : null}
 
       <h3 className="mt-6 text-sm font-medium">Kapatma koşulları</h3>
       <ul className="mt-2 grid gap-1.5 text-sm">
         <Condition met={!live.dataStale}>Veri güncel</Condition>
         <Condition met={cleanEnough}>
           Art arda güvenli ölçüm: {Math.min(sensor.cleanStreak, sensor.cleanReadingsToClose)} / {sensor.cleanReadingsToClose}
+          <Segments filled={Math.min(sensor.cleanStreak, sensor.cleanReadingsToClose)} total={sensor.cleanReadingsToClose} />
         </Condition>
         <Condition met={incident?.operatorApproved ?? false}>İşletme onayı</Condition>
         <Condition met={incident?.representativeApproved ?? false}>Temsilci onayı</Condition>

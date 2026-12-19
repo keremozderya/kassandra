@@ -132,7 +132,7 @@ function Watcher(props: { sensorId: bigint }) {
   const status = describe(running, snapshot.data)
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:items-start">
       <Panel title="İzleme">
         <StatusLamp tone={status.tone} label={status.label} size="lg" />
 

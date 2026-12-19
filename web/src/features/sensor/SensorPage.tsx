@@ -204,7 +204,7 @@ function Simulator(props: { sensorId: bigint }) {
   const median50 = median(sent.map((s) => s.ms))
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,4fr)_minmax(0,5fr)] lg:items-start">
       <div className="grid content-start gap-6">
         <Panel
           title="Değer"

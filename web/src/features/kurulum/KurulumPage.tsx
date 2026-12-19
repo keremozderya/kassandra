@@ -49,8 +49,8 @@ export default function KurulumPage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
         <Wallets />
         <div className="grid content-start gap-6">
-          <RegisterSensor />
           <ActiveSensor />
+          <RegisterSensor />
         </div>
       </div>
     </>
@@ -64,6 +64,7 @@ function Wallets() {
   const [error, setError] = useState<string | null>(null)
 
   const operatorBalance = balances.data?.operator
+  const lowCount = balances.data ? ROLES.filter((role) => balances.data![role] < LOW_BALANCE).length : 0
   const canDistribute = operatorBalance !== undefined && operatorBalance >= DISTRIBUTION_MIN
 
   const distribute = async () => {
@@ -97,6 +98,14 @@ function Wallets() {
           <WalletRow key={role} role={role} balance={balances.data?.[role]} />
         ))}
       </ul>
+      {lowCount > 0 ? (
+        <div className="mt-4">
+          <Notice tone="warn">
+            {lowCount} cüzdanın bakiyesi 0,2 MON'un altında; o cüzdanlar işlem gönderemez. Aşağıdan tek gönderimle
+            fonlayabilirsin.
+          </Notice>
+        </div>
+      ) : null}
       {balances.error ? (
         <div className="mt-4">
           <Notice tone="warn">Bakiyeler okunamadı: {errorMessage(balances.error)}</Notice>
@@ -156,14 +165,12 @@ function WalletRow(props: { role: Role; balance: bigint | undefined }) {
       <div className="grid justify-items-end gap-2">
         <span className={`tabular font-mono text-sm ${low ? 'text-warn' : 'text-ink'}`}>
           {props.balance === undefined ? 'okunuyor' : formatMon(props.balance)}
+          {low ? <span className="ml-2 font-sans">düşük</span> : null}
         </span>
         <Button onClick={() => void copy()} aria-label={`${ROLE_LABELS[props.role]} adresini kopyala`}>
           {copied ? 'Kopyalandı' : 'Adresi kopyala'}
         </Button>
       </div>
-      {low ? (
-        <p className="col-span-2 text-sm text-warn">Bakiye düşük. İşlem gönderebilmesi için en az 0,2 MON gerekir.</p>
-      ) : null}
     </li>
   )
 }
@@ -178,6 +185,22 @@ type FormState = {
   representative: string
   reporter: string
 }
+
+/** Sık kullanılan sensör türleri için başlangıç ayarları. Adresler formda olduğu gibi kalır. */
+const TEMPLATES: readonly { label: string; values: Partial<FormState> }[] = [
+  {
+    label: 'Metan',
+    values: { name: 'Metan (benzetim)', unit: '% CH4', min: '0', max: '1', silenceAfter: '10', cleanReadings: '5' },
+  },
+  {
+    label: 'Karbonmonoksit',
+    values: { name: 'Karbonmonoksit', unit: 'ppm', min: '0', max: '35', silenceAfter: '30', cleanReadings: '5' },
+  },
+  {
+    label: 'Soğuk depo',
+    values: { name: 'Soğuk depo sıcaklığı', unit: '°C', min: '2', max: '8', silenceAfter: '60', cleanReadings: '3' },
+  },
+]
 
 function RegisterSensor() {
   const [, setActiveId] = useActiveSensorId()
@@ -249,6 +272,17 @@ function RegisterSensor() {
 
   return (
     <Panel title="Sensör kaydet">
+      <div className="mb-5">
+        <div className="text-sm font-medium">Hazır ayar</div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {TEMPLATES.map((template) => (
+            <Button key={template.label} onClick={() => setForm((prev) => ({ ...prev, ...template.values }))}>
+              {template.label}
+            </Button>
+          ))}
+        </div>
+        <p className="mt-2 text-sm text-muted">Sözleşme sensör türünden bağımsızdır; eşik, birim ve süreler sensöre özeldir.</p>
+      </div>
       <form onSubmit={(e) => void submit(e)} className="grid gap-4" noValidate>
         <div className="grid gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <Field label="Ad">

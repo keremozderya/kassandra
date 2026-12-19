@@ -46,7 +46,7 @@ export function Panel(props: {
   children: ReactNode
 }) {
   return (
-    <section className={`rounded-md border ${toneSurface[props.tone ?? 'neutral']} ${props.className ?? ''}`}>
+    <section className={`min-w-0 rounded-md border ${toneSurface[props.tone ?? 'neutral']} ${props.className ?? ''}`}>
       {props.title || props.actions ? (
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 px-5 py-3">
           {props.title ? <h2 className="text-lg font-medium">{props.title}</h2> : <span />}

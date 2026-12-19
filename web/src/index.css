@@ -69,6 +69,10 @@
     caret-color: var(--color-ink);
   }
 
+  input[type='range'] {
+    accent-color: var(--color-ink);
+  }
+
   ::selection {
     background: var(--color-ink);
     color: var(--color-canvas);

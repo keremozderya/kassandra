@@ -7,6 +7,7 @@ import KurulumPage from './features/kurulum/KurulumPage'
 import PanoPage from './features/pano/PanoPage'
 import SensorPage from './features/sensor/SensorPage'
 import SensorlerPage from './features/sensorler/SensorlerPage'
+import { useActiveSensorId } from './lib/sensorId'
 import { AddressLink, Notice } from './lib/ui'
 
 const NAV = [
@@ -19,6 +20,7 @@ const NAV = [
 ] as const
 
 export default function App() {
+  const [activeSensorId] = useActiveSensorId()
   return (
     <HashRouter>
       <div className="flex min-h-dvh flex-col">
@@ -48,6 +50,11 @@ export default function App() {
               ))}
             </nav>
             <div className="ml-auto flex items-center gap-3 text-sm text-muted">
+              {activeSensorId !== null ? (
+                <NavLink to="/sensorler" className="tabular rounded border border-line-strong px-2 py-0.5 text-ink hover:bg-raised">
+                  Sensör {activeSensorId.toString()}
+                </NavLink>
+              ) : null}
               <span>{chain.name}</span>
               {IS_CONTRACT_SET ? <AddressLink address={OPEN_ALARM_ADDRESS} /> : null}
             </div>
