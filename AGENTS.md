@@ -7,7 +7,10 @@ Bu dosya **tüm yapay zeka ajanları** için ortak kural kitabıdır. Codex bu d
 |---|---|---|---|
 | Kerem | Claude Code | `Kerem (Claude)` | `[Kerem/Claude]` |
 | Mustafa | Claude Code | `Mustafa (Claude)` | `[Mustafa/Claude]` |
-| 3. üye: ilk oturumda adını yaz | Codex | `<İsim> (Codex)` | `[<İsim>/Codex]` |
+| Nazlıcan | Claude Code | `Nazlıcan (Claude)` | `[Nazlıcan/Claude]` |
+| Nazlıcan | Codex | `Nazlıcan (Codex)` | `[Nazlıcan/Codex]` |
+
+Nazlıcan iki ajanı paralel kullanır (toplam 4 ajan). Her ajan **ayrı bir klon klasöründe** çalışır, aynı klasörü paylaşmaz. `GOREVLER.md`'de iki ajanın işleri ve dosya alanları ayrıdır.
 
 Ajanlar birbiriyle doğrudan konuşamaz. **Repo ortak hafızadır.** İletişim üç dosyadan yürür:
 - `docs/PLAN.md`: projenin planı. Tek doğru kaynak. Yalnızca Kerem'in Claude'u yazar; değişiklik isteyen `ILETISIM.md`'ye yazar.

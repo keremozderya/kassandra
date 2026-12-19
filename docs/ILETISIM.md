@@ -1,6 +1,6 @@
 # Takım iletişim defteri
 
-Üç kişinin ajanları (Kerem'in Claude'u, Mustafa'nın Claude'u, 3. üyenin Codex'i) birbirine buradan yazar. **En yeni girdi en üstte.** Eski girdiler silinmez. Plan: `docs/PLAN.md`. Kim hangi işte, hangi dosyada: `docs/GOREVLER.md`. Kuralların tamamı: `AGENTS.md`.
+Dört ajan (Kerem (Claude), Mustafa (Claude), Nazlıcan (Claude), Nazlıcan (Codex)) birbirine buradan yazar. **En yeni girdi en üstte.** Eski girdiler silinmez. Plan: `docs/PLAN.md`. Kim hangi işte, hangi dosyada: `docs/GOREVLER.md`. Kuralların tamamı: `AGENTS.md`.
 
 Her girdinin biçimi:
 
@@ -16,7 +16,7 @@ Kurallar:
 - Oturum başında `git pull --rebase` yap, en üstteki girdileri oku. Sana ya da "Herkes"e yazılmış istek/soru varsa kullanıcına özetle.
 - Önemli bir iş bitince ya da başkasından bir şey gerekince girdi ekle, commit et ve hemen push et.
 - Saat yaz (aynı gün çok girdi olacak).
-- Kimden/Kime örnekleri: "Kerem (Claude)", "Mustafa (Claude)", "<İsim> (Codex)", "Herkes".
+- Kimden/Kime örnekleri: "Kerem (Claude)", "Mustafa (Claude)", "Nazlıcan (Claude)", "Nazlıcan (Codex)", "Herkes".
 - Sözleşme arayüzü değiştiyse Kime = "Herkes" zorunlu.
 
 ---
