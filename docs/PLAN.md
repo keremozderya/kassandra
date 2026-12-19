@@ -280,13 +280,13 @@ pnpm build
 | G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | Kerem |
 | G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | Kerem |
 | G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Nazlıcan (Claude) | `web/src/features/pano/**` | Kerem |
-| G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Codex) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | Nazlıcan (Claude) |
+| G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | Kerem |
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca dondurmadan sonra, hata düzeltme) | — |
 
 **Sıra ve bağımlılık**
 - G1 önce biter (12:55). G4-G7 iskelet main'e gelince başlar; o zamana kadar herkes planı okur ve işini kilitler.
 - G4, G5, G6 sözleşme adresini beklemeden `abi.ts` tipleriyle yazılır; adres 13:30'da gelir.
-- G7 kritik yolda değildir.
+- G7 kritik yolda değildir; G6 bitince başlar. Takım 3 ajandır (Kerem, Mustafa, Nazlıcan; hepsi Claude).
 - Paket eklemek gerekirse `ILETISIM.md`'den Kerem'e yazılır; `package.json` ve lock dosyasına yalnızca Kerem dokunur.
 
 **Sayfa başına beklenen davranış**
