@@ -249,7 +249,7 @@ forge test --gas-report
 anvil
 forge script script/Deploy.s.sol --rpc-url http://127.0.0.1:8545 --unlocked --sender 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 --broadcast
 forge script script/Deploy.s.sol --rpc-url monad_testnet --account monad-deployer --broadcast
-forge verify-contract <ADRES> OpenAlarm --chain 10143 --verifier sourcify --verifier-url https://sourcify-api-monad.blockvision.org/
+forge verify-contract <ADRES> src/OpenAlarm.sol:OpenAlarm --chain 10143 --verifier sourcify --verifier-url https://sourcify-api-monad.blockvision.org/
 ```
 Testnet deploy'unda şifreyi Kerem girer.
 
