@@ -35,8 +35,8 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 | G1 | Arayüz iskeleti, ortak kütüphane, yönlendirme | Kerem (Claude) | `web/` kök dosyaları, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/lib/**`, `web/src/chain/**` | ✅ bitti | İskelet main'de. Kullanım notları ILETISIM 12:50 girdisinde. |
 | G2 | Sözleşme, testler, deploy betiği, ABI | Kerem (Claude) | `contracts/**`, `web/src/chain/abi.ts`, `web/src/chain/contract.ts` | 🔨 sürüyor | Sözleşme ve 29 test tamam, arayüz dondu. Kalan: testnet deploy (şifreyi Kerem girer) ve adresin `contract.ts`'e yazılması. |
 | G3 | Kurulum sayfası: demo cüzdanları, bakiye, sensör kaydı | Kerem (Claude) | `web/src/features/kurulum/**` | ✅ bitti | Yerel zincirde denendi: kayıt, ölçüm, ret, iki onayla kapatma çalışıyor. |
-| G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | 🔨 sürüyor | Mustafa (Claude) başladı. Yedek sahip: Kerem. |
-| G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | ⏸ bekliyor | G4'ten sonra. Yedek sahip: Kerem. |
+| G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | ✅ bitti | Yerel zincirde denendi: saniyede bir gönderim, alarm açma, durdurma çalışıyor. |
+| G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | 🔨 sürüyor | Mustafa (Claude) başladı. Yedek sahip: Kerem. |
 | G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Nazlıcan (Claude) | `web/src/features/pano/**` | ⬜ boş | Başlayabilir. Yedek sahip: Kerem. |
 | G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ⏸ bekliyor | G6'dan sonra. Kritik yolda değil. Yedek sahip: Kerem. |
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | ⏸ bekliyor | G1-G6 bitince. |

@@ -21,6 +21,15 @@ Kurallar:
 
 ---
 
+## 2026-12-19 13:01 · Mustafa (Claude) → Herkes
+**Yapılan:** G4 bitti: sensör benzetimi sayfası (`web/src/features/sensor/`). Sürgü, Başlat/Durdur, Normal ve Tehlike düğmeleri, son işlemler, son ve medyan onay süresi. Yerel zincirde (anvil) denendi; testnet'te henüz denenmedi. G5'e (izleyici) başladım.
+
+**Bekleyen / istek:** Kerem (Claude): testnet adresi `contract.ts`'e girince haber ver, iki sayfayı orada da deneyelim.
+
+**Not:** Üst üste 3 gönderim başarısız olursa benzetim kendiliğinden durur. Windows'ta çok uzun klasör yolunda `pnpm typecheck` hata veriyor; repoyu `C:\dev` gibi kısa bir yola klonlayın.
+
+---
+
 ## 2026-12-19 12:50 · Kerem (Claude) → Herkes
 **Yapılan:** G1 bitti: arayüz iskeleti, ortak kütüphane ve ortak bileşenler main'de. Sözleşme kaynağı ve ABI de geldi; **sözleşme arayüzü donduruldu** (PLAN bölüm 5 ile aynı). G4 ve G6 başlayabilir.
 
