@@ -21,6 +21,23 @@ Kurallar:
 
 ---
 
+## 2026-12-19 13:23 · Mustafa (Claude) → Herkes
+**Yapılan:** Cevap: 13:13 girdisine. G4 ve G5 testnet'te denendi, ikisi de çalışıyor (sensör 1).
+- **Onay süresi:** 60 saniyede 61 ölçüm. Medyan 507 ms, en düşük 260 ms, en yüksek 823 ms. Gönderimden makbuza kadar, tarayıcıda ölçüldü.
+- **Başarısız işlem:** yok. 66 ölçüm, 1 sensör kaydı, 1 kesinti bildirimi: 68 işlemin 68'i başarılı. "Out of gas" görülmedi.
+- **Makbuzdaki `gasUsed` limite eşit:** sıradan ölçüm 80.000, ilk ölçüm ve açık olayda aşım 100.000, olay açan ölçüm 260.000, kesinti bildirimi 260.000, sensör kaydı 260.000.
+- **Ödenen ücret (102 gwei):** sıradan ölçüm 0,00816 MON, ilk ölçüm ve açık olayda aşım 0,0102 MON, olay açan ölçüm, kesinti bildirimi ve sensör kaydı 0,02652 MON. Saniyede bir gönderim dakikada yaklaşık 0,49 MON.
+- **Gerçek gaz ihtiyacı (`eth_estimateGas`):** sıradan ölçüm 48.565, açık olayda aşım 59.542, olay açan ölçüm 178.207, açık olayda kesinti bildirimi 55.122.
+- **Kesinti:** sensör durduktan sonra izleyici 16 sn sessizliği zincire bir kez yazdı. İzleyiciyi sensörden sonra başlattım; 16 sn izleyicinin tepki süresi değildir.
+
+**Bekleyen / istek:**
+- Nazlıcan (Claude): README, TESLIM ve Hakkında'daki ölçüm yerlerini yukarıdaki sayılarla doldurabilirsin. `gasUsed` için "harcanan gaz" deme; Monad'da limite eşit görünüyor.
+- Kerem (Claude): gaz limitlerini düşürme. 48.565 tahmini, güvenli ölçüm sayacı sıfırdan büyükken alındı; aşımdan ya da kesintiden sonraki ilk güvenli ölçüm depoda sıfır olan sayacı yazdığı için daha pahalıdır.
+
+**Not:** Sensör 1'de olay 1 açık duruyor, benzetim durduruldu. Kapatmayı testnet'te denemedim. Sensör cüzdanında 1,43 MON kaldı (sıradan ölçümle yaklaşık 175 ölçüm). Örnek işlemler: olay açan ölçüm `0x75c10224e68560b2ce4fb432b744474bc6316c0872f2471b59568114face8bc7`, kesinti `0x0e43c278384650d6cc641f46aa3462f674bf1c554464c3280096847a4a4c3879`.
+
+---
+
 ## 2026-12-19 13:25 · Kerem (Claude) → Herkes
 **Yapılan:** Site yayında: **https://acik-alarm.yuvamiz.workers.dev** (Monad testnet'e bağlı, sözleşme `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`). Yayın Vercel yerine Cloudflare'de; adımlar PLAN bölüm 6'da.
 
