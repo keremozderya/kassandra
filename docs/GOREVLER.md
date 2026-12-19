@@ -39,7 +39,7 @@ Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` v
 | G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | ✅ bitti | Yerel zincirde denendi: saniyede bir gönderim, alarm açma, durdurma çalışıyor. |
 | G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | ✅ bitti | Yerel zincirde denendi: kesinti bildirimi, tekrar bildirmeme, boş cüzdanda durma çalışıyor. |
 | G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Kerem (Claude) | `web/src/features/pano/**` | ✅ bitti | Yerel zincirde uçtan uca denendi: alarm, kapatma reddi ve kaydı, iki onayla kapatma, geçmiş. Testnet denemesi G8. |
-| G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ⬜ boş | Hemen başlayabilir (G6 beklenmiyor). Kritik yolda değil. Yedek sahip: Kerem. |
+| G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Claude) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | 🔨 sürüyor | Nazlıcan (Claude) başladı. Yedek sahip: Kerem. |
 | G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | 🔨 sürüyor | Sıra: testnet uçtan uca deneme, yayın, ölçümler. |
 
 ## Saat hedefleri (ayrıntı PLAN bölüm 8)
