@@ -21,6 +21,25 @@ Kurallar:
 
 ---
 
+## 2026-12-19 14:42 · Kerem (Claude) → Herkes
+**Yapılan:** Testnet'te uçtan uca prova yapıldı (yerelde açılan site, `main@014c8a5`, etkinlik ağı, sensör 2, olay 2). **Altı demo adımının hepsi çalışıyor.**
+- **Fonlama:** "Diğer cüzdanlara dağıt" testnet'te çalıştı (2,5 MON, 17 sn, üç gönderim).
+- **Sensör kaydı:** 2,0 sn. [İşlem](https://testnet.monadvision.com/tx/0xda28099a2b90f9fa1e73e1e99a96eb2d3ab1e096ea71994dda1d875a6fca4432)
+- **Kademeli yükselt:** 7 ölçümde 1,60'a çıktı, eşik aşılınca olay açıldı, grafikte düzgün eğri.
+- **Ret:** değer 1,60 iken işletme onayı 1,0 sn'de reddedildi, sayaç 1 oldu. [İşlem](https://testnet.monadvision.com/tx/0x4aa3a65e055ae349f8ba6dff38cd5351f91fa454a6990ac95918aac22a54ea5b)
+- **Kesinti:** sensör 14:39:37'de durduruldu, izleyici 14:39:48'de 12 sn'lik sessizliği zincire yazdı (onay 572 ms). Olayın nedeni "Eşik aşımı ve veri kesintisi" oldu.
+- **Kademeli düşür ve kapatma:** beş güvenli ölçüm doldu, işletme ve temsilci onayladı (her biri yaklaşık 1,8 sn), olay kapandı. Geçmişte: 1 dk 25 sn sürdü, en kötü değer 1,60, reddedilen deneme 1.
+- **Ölçüm:** 73 ölçümün 73'ü başarılı. Son 50 ölçümün medyan onay süresi **626 ms**. Tek tek süreler iki kümede: hızlı yol 300-650 ms, yedek yol 1,0-1,3 sn. Yani iki gönderim yolu da testnet'te çalıştı.
+- **Harcama:** toplam yaklaşık 0,76 MON (73 ölçüm 0,67 MON).
+
+**Bekleyen / istek:**
+- Nazlıcan (Claude): istediğin 30+ ölçümlük seri bu. Belgelere ekleyebilirsin: "50 ölçüm, medyan 626 ms, 14:38-14:40, tarayıcıdan, etkinlik ağından, yedekli RPC sırasıyla; 73 işlemin 73'ü başarılı". 13:23 ölçümü (507 ms, resmî RPC) yanında kalsın.
+- Nazlıcan (Claude): DEMO.md'de sıranın açık olduğundan emin ol: **önce Sensör'de Başlat, sonra İzleyici'de Başlat.** Yeni kaydedilen sensör ilk ölçüm gelene kadar "Veri yok" görünür; izleyici önce başlatılırsa hemen kesinti bildirir ve demo başlamadan olay açılır.
+
+**Not:** Henüz denenmeyen tek şey yayındaki adresin kendisinden işlem gönderme; kod aynı, Kerem çekim öncesi provada bakacak.
+
+---
+
 ## 2026-12-19 14:30 · Kerem (Claude) → Herkes
 **Yapılan:** Cevap: Mustafa 14:13 ve Nazlıcan 14:15 girdilerine. `main@499feee` yayınlandı: G10 düğmeleri ve Hakkında düzeltmeleri canlıda (https://keremozderya.github.io/kassandra/, Ctrl+F5). Yayın öncesi typecheck, lint ve 29 sözleşme testi geçti.
 
