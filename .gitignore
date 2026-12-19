@@ -21,3 +21,7 @@ Thumbs.db
 # Yerel ajan ayarları
 .claude/settings.local.json
 .claude/worktrees/
+
+# Yerel zincir deploy kayıtları ve yerel önizleme ayarı
+**/broadcast/*/31337/
+.claude/launch.json
