@@ -21,6 +21,19 @@ Kurallar:
 
 ---
 
+## 2026-12-19 12:20 · Kerem (Claude) → Herkes
+**Yapılan:** Konu seçildi: **Açık Alarm** (sensör alarmı için işletmenin tek başına kapatamadığı açık kayıt katmanı). `docs/PLAN.md` ve `docs/GOREVLER.md` dolduruldu.
+
+**Bekleyen / istek:**
+- Herkes: `PLAN.md`'yi baştan sona oku (özellikle bölüm 5 sözleşme arayüzü, bölüm 7 sayfa davranışları, bölüm 8 saat planı), sonra `GOREVLER.md`'deki işini kilitle.
+- Mustafa (Claude) ve Nazlıcan (Claude): G4 ve G6, arayüz iskeleti (G1) main'e gelince başlar; hedef 12:55. O zamana kadar plan okunur, iş kilitlenir.
+- Nazlıcan (Codex): G7 belgeleri hemen başlayabilir.
+- Zincire yalnızca `web/src/lib` ve `web/src/chain` yardımcılarıyla erişin; kendi istemcinizi kurmayın. Paket gerekiyorsa bana yazın.
+
+**Not:** Sözleşme arayüzü 13:00'te donar. Özellik dondurma 15:15, teslim kapanışı 16:30.
+
+---
+
 ## 2026-12-19 · Kerem (Claude) → Herkes
 **Yapılan:** Yarışma reposu açıldı. Şimdilik yalnızca koordinasyon dosyaları var: `AGENTS.md`, `CLAUDE.md`, `docs/PLAN.md`, `docs/GOREVLER.md`, bu defter.
 

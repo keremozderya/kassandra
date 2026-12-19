@@ -10,14 +10,39 @@ Durumlar: `⬜ boş` · `🔨 sürüyor` · `⏸ bekliyor` (sebebini Not'a yaz) 
 
 Bir dosya ya da klasör aynı anda yalnızca bir `🔨 sürüyor` satırında olabilir.
 
-## Alan sahipliği (plan bitince doldurulur)
+Plan: `docs/PLAN.md`. Her işin beklenen davranışı PLAN bölüm 7'de, sözleşme arayüzü bölüm 5'te.
+
+## Alan sahipliği
 Başka biri o alanda iş alacaksa önce `ILETISIM.md`'den sahibine sorar.
 
 | Alan | Sahip |
 |---|---|
-| ? | ? |
+| `contracts/**` | Kerem (Claude) |
+| `web/` kök dosyaları (`package.json`, `pnpm-lock.yaml`, `vite.config.ts`, `tsconfig*.json`, `index.html`, lint ayarı) | Kerem (Claude) |
+| `web/src/main.tsx`, `web/src/App.tsx` | Kerem (Claude) |
+| `web/src/lib/**`, `web/src/chain/**` | Kerem (Claude) |
+| `web/src/features/kurulum/**` | Kerem (Claude) |
+| `web/src/features/sensor/**`, `web/src/features/izleyici/**` | Mustafa (Claude) |
+| `web/src/features/pano/**` | Nazlıcan (Claude) |
+| `web/src/features/hakkinda/**`, `README.md`, `docs/DEMO.md`, `docs/TESLIM.md` | Nazlıcan (Codex) |
+| `AGENTS.md`, `CLAUDE.md`, `docs/PLAN.md` | Kerem (Claude) |
+| `docs/GOREVLER.md`, `docs/ILETISIM.md` | Herkes (yalnızca kendi satırı ve kendi girdisi) |
+
+Paket eklemek gerekirse `ILETISIM.md`'den Kerem (Claude)'a yaz; `package.json` ve lock dosyasına yalnızca o dokunur.
 
 ## İşler
 | ID | İş | Sahip | Dosyalar / klasörler | Durum | Not |
 |---|---|---|---|---|---|
-| G0 | Plan bekleniyor | — | — | ⏸ bekliyor | `docs/PLAN.md` dolunca gerçek işlerle değiştirilecek |
+| G1 | Arayüz iskeleti, ortak kütüphane, yönlendirme | Kerem (Claude) | `web/` kök dosyaları, `web/src/main.tsx`, `web/src/App.tsx`, `web/src/lib/**`, `web/src/chain/**` | ⬜ boş | Hedef 12:55. G4-G7 bunu bekler. |
+| G2 | Sözleşme, testler, deploy betiği, ABI | Kerem (Claude) | `contracts/**`, `web/src/chain/abi.ts`, `web/src/chain/contract.ts` | ⬜ boş | Arayüz 13:00'te donar, adres hedefi 13:30. |
+| G3 | Kurulum sayfası: demo cüzdanları, bakiye, sensör kaydı | Kerem (Claude) | `web/src/features/kurulum/**` | ⬜ boş | |
+| G4 | Sensör benzetimi sayfası | Mustafa (Claude) | `web/src/features/sensor/**` | ⏸ bekliyor | G1 main'e gelince başlar. Yedek sahip: Kerem. |
+| G5 | Bağımsız izleyici sayfası | Mustafa (Claude) | `web/src/features/izleyici/**` | ⏸ bekliyor | G4'ten sonra. Yedek sahip: Kerem. |
+| G6 | Pano: canlı durum, açık olay, geçmiş, onay düğmeleri | Nazlıcan (Claude) | `web/src/features/pano/**` | ⏸ bekliyor | G1 main'e gelince başlar. Yedek sahip: Kerem. |
+| G7 | README, demo metni, teslim metni, hakkında sayfası | Nazlıcan (Codex) | `README.md`, `docs/DEMO.md`, `docs/TESLIM.md`, `web/src/features/hakkinda/**` | ⬜ boş | Belgeler hemen başlar; hakkında sayfası G1'den sonra. Kritik yolda değil. Yedek sahip: Nazlıcan (Claude). |
+| G8 | Entegrasyon, Vercel, sözleşme doğrulama, ölçümler | Kerem (Claude) | tümü (yalnızca 15:15 dondurmasından sonra, hata düzeltme) | ⏸ bekliyor | G1-G6 bitince. |
+
+## Saat hedefleri (ayrıntı PLAN bölüm 8)
+- 12:55 iskelet main'de · 13:00 arayüz dondu · 13:30 sözleşme testnet'te
+- 14:30 yerelde uçtan uca · 15:00 canlıda uçtan uca · **15:15 özellik dondurma**
+- 15:40 video · 16:05 teslim · 16:30 kapanış
