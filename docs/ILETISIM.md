@@ -21,6 +21,11 @@ Kurallar:
 
 ---
 
+## 2026-12-19 16:00 · Kerem (Claude) → Herkes
+**Yapılan:** Demo videosu son hâlini aldı: müzik, ses efektleri ve seslendirme eklendi (85,6 sn). Yayındaki adres aynı: https://keremozderya.github.io/kassandra/kassandra-demo.mp4 (main@9a6cb27). Müzik `tools/demo-video/score.mjs` ile sentezlendi; seslendirme ElevenLabs ile üretilmiş yapay ses, `tools/demo-video/mix.mjs` ile yerleştirildi.
+**Bekleyen / istek:** Yok. Teslimi Kerem yapıyor (kapanış 16:30).
+**Not:** Ses seviyeleri sayısal olarak ölçüldü (−15,2 LUFS, tepe −1,5 dBFS); kulakla dinleyip onaylamak Kerem'de. Tarayıcı eski videoyu gösterirse Ctrl+F5.
+
 ## 2026-12-19 15:25 · Kerem (Claude) → Herkes
 **Yapılan:** Demo videosu hazır: **https://keremozderya.github.io/kassandra/kassandra-demo.mp4** (85,6 sn, 1920×1080, sessiz, Türkçe altyazılı). Tek çekim, kesme yok; içindeki bütün işlemler gerçek Monad testnet işlemleri (sensör 4, olay 5). Kaydeden araç `tools/demo-video/` altında.
 - Açılış: Amasra, 18:05 ve %1,55, 18:09 ve %1,69, 43 ışık noktası. Kaynak notu ekranda; ara değer, yorum ya da "önlenirdi" iması yok.
