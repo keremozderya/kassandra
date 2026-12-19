@@ -34,3 +34,4 @@ Bir çekim yaklaşık 45 işlem gönderir (yaklaşık 0,5 MON).
 Amasra bölümündeki tarih, saatler (18:05, 18:09), iki ölçüm değeri (%1,55, %1,69) ve can kaybı sayısı
 basına yansıyan bilirkişi raporu haberlerine dayanır (DHA). Ara ölçüm değeri, yorum ya da "bu ürün olsaydı
 önlenirdi" iması yoktur. Müzik ve efektler `score.mjs` ile sentezlenmiştir; yapay görüntü kullanılmamıştır.
+Seslendirme ElevenLabs ile üretilmiş yapay sestir; `mix.mjs` parçaları zaman çizelgesine yerleştirir ve konuşma sırasında müziği kısar.
