@@ -37,29 +37,35 @@ export type SendResult = {
 }
 
 /**
- * Sabit gaz limitleri. `forge test --gas-report` ile ölçülen en yüksek değerin yaklaşık 1,25 katı.
- * Monad harcanan gaz kadar değil, limit kadar ücret keser.
+ * Sabit gaz limitleri: `forge test --gas-report` ölçümü + işlem taban maliyeti (yaklaşık 21.500), üstüne ~%20 pay.
+ * Monad harcanan gaz kadar değil, limit kadar ücret keser; bu yüzden limitler dar tutulur.
+ * Ölçümler (çağrı gazı): olay açan ölçüm 192.848, sıradan ölçüm 46.263, ilk ölçüm ya da açık olayda
+ * aşım 63.263, kapatma onayı en çok 58.680, kesinti bildirimi en çok 189.855, sensör kaydı 173.172.
  */
 export const GAS_LIMITS: Record<WriteFunction, bigint> = {
-  registerSensor: 400_000n,
+  registerSensor: 260_000n,
   submitReading: 260_000n,
   reportSilence: 260_000n,
-  approveClose: 120_000n,
+  approveClose: 100_000n,
 }
 
-/** Olay açmayan sıradan bir ölçüm için gaz limiti (bkz. `readingGas`). */
-export const READING_GAS_NORMAL = 90_000n
+/** Sıradan (güvenli aralıkta, olay açmayan) bir ölçüm için gaz limiti. */
+export const READING_GAS_NORMAL = 80_000n
+/** İlk ölçüm ya da açık olay sürerken gelen aşım için gaz limiti. */
+export const READING_GAS_MID = 100_000n
 
 /**
- * Bir ölçüm için uygun gaz limiti. Güvenli aralıktaki ölçüm ucuzdur; olay açabilecek
- * (aralık dışı ve açık olay yokken gelen) ölçüm depoya yeni kayıt yazdığı için pahalıdır.
+ * Bir ölçüm için en dar güvenli gaz limiti. Olay açacak ölçüm depoya yeni kayıt yazdığı için pahalıdır;
+ * sıradan ölçüm ucuzdur. Benzetim her gönderimde bunu kullanmalı.
  */
 export function readingGas(
-  sensor: { minValue: bigint; maxValue: bigint; activeIncidentId: bigint },
+  sensor: { minValue: bigint; maxValue: bigint; activeIncidentId: bigint; readingCount: bigint },
   value: bigint,
 ): bigint {
   const outOfRange = value < sensor.minValue || value > sensor.maxValue
-  return outOfRange && sensor.activeIncidentId === 0n ? GAS_LIMITS.submitReading : READING_GAS_NORMAL
+  if (outOfRange && sensor.activeIncidentId === 0n) return GAS_LIMITS.submitReading
+  if (outOfRange || sensor.readingCount === 0n) return READING_GAS_MID
+  return READING_GAS_NORMAL
 }
 
 const wallets = new Map<Role, ReturnType<typeof makeWallet>>()
