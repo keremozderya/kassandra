@@ -1,0 +1,23 @@
+# Gizli bilgiler asla commit edilmez
+.env
+.env.*
+!.env.example
+*.keystore
+keystore/
+
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+.next/
+out/
+cache/
+broadcast/*/31337/
+dist/
+build/
+
+# Sistem dosyaları
+.DS_Store
+Thumbs.db
+
+# Yerel ajan ayarları
+.claude/settings.local.json
+.claude/worktrees/
