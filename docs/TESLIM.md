@@ -1,0 +1,31 @@
+# Teslim metni
+
+**Proje adı:** Açık Alarm
+
+**Tek cümle:** Bir güvenlik sensörünün alarmını, o alarmın duyulmasını istemeyebilecek tarafın tek başına kapatamadığı, herkese açık bir kayıt katmanı.
+
+**Sorun.** Tehlikeyi bildiren sistemin tek kontrolü, tehlikenin duyulmasını istemeyebilecek taraftaysa ne olur? Gaz, sıcaklık ya da basınç sensörlerinin verisi genellikle işletmenin kendi sisteminde durur: alarmı işletme görür, işletme kapatır, kaydı işletme tutar. İşçi temsilcisi, müfettiş ya da aile o anda bunu bilmez.
+
+**Çözüm.** Sensör verisi Monad'daki tek bir sözleşmeye saniyede bir yazılır. Ölçüm güvenli aralığın dışına çıkınca sözleşme herkese açık bir olay açar. Olay ancak dört koşul birlikte sağlanınca kapanır: veri akışı güncel, son ölçümler art arda güvenli, işletme onayladı, bağımsız temsilci onayladı. Koşullar sağlanmadan yapılan kapatma denemesi reddedilir ve zincirde kayıtlı kalır. Sensör susarsa bağımsız bir izleyici bunu zincire bildirir; sözleşme sürenin gerçekten dolduğunu kendisi kontrol eder. Sözleşmenin sahibi, yönetici fonksiyonu ve yükseltme yolu yoktur.
+
+**Başlık iddiası:** İşletme, zincire ulaşmış bir alarmı tek başına kapatamaz ve silemez.
+
+**Neden Monad.** Sensör saniyede bir kayıt gönderir; bu 12 saniyelik bloklarla mümkün değildir. Testnet'te ölçtüğümüz değerler: medyan onay süresi _(ölçüm bekleniyor)_, işlem başı maliyet _(ölçüm bekleniyor)_. Garanti vermiyoruz, ölçtüğümüzü söylüyoruz.
+
+**Ne değildir.**
+- Gaz dedektörü ya da tahliye sistemi değildir; mevcut sistemin üstüne eklenen bağımsız bir kayıt katmanıdır.
+- Sensörün doğru ölçtüğünü kanıtlamaz; sensöre fiziksel müdahaleyi çözmez.
+- Demoda gerçek sensör yoktur; veri tarayıcıdaki benzetimden gelir.
+- "Kim gördü" değil, "hangi adres ne gönderdi ve neyi onayladı" kaydedilir.
+- Olayın kapanması kaydın kapanmasıdır, ortamın güvenli olduğu kararı değildir.
+
+**Bağlantılar.**
+- Repo: https://github.com/keremozderya/monad-blitz-kayseri
+- Canlı site: _(yayın bekleniyor)_
+- Sözleşme (Monad testnet): `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`
+- Gezgin: https://testnet.monadvision.com/address/0x4F691cF44D061Bc6fa373cEa567805B06A744a52
+- Demo videosu: _(yükleme bekleniyor)_
+
+**Takım.** Kerem, Mustafa, Nazlıcan.
+
+**Önceki çalışma beyanı.** Kodun tamamı etkinlikte yazıldı. Referans projeden (`mustafa-demir99/piksel-tuvali-monad`) kod kopyalanmadı; yalnızca `foundry.toml` ayarı ve deploy/doğrulama komut kalıbı alındı.

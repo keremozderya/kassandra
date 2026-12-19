@@ -1,0 +1,22 @@
+# Demo metni (90 saniye)
+
+Hazırlık (kayıttan önce):
+- `#/kurulum`'da demo cüzdanlarına MON gönderilmiş, demo sensörü (`Metan (benzetim)`) kayıtlı ve aktif.
+- Üç pencere yan yana ve **üçü de görünür** (tarayıcı arka plan sekmelerini yavaşlatır): solda `#/sensor`, ortada `#/` (Pano), sağda `#/izleyici`.
+- Sensör benzetimi 10-15 saniye önceden Normal (0,40) değerle çalışıyor; izleyici Başlat'a basılmış.
+- Açık olay yok, pano yeşil.
+
+| # | Süre | Ekranda | Ne yapılır | Ne söylenir |
+|---|---|---|---|---|
+| 0 | 0-8 sn | Pano | Hiçbir şey | "Tehlikeyi bildiren sistemin tek kontrolü, tehlikenin duyulmasını istemeyebilecek taraftaysa ne olur? Açık Alarm bu soruya bir kayıt katmanıyla cevap veriyor." |
+| 1 | 8-18 sn | Sensör + Pano | Sensör saniyede bir ölçüm gönderiyor | "Bu bir metan sensörü benzetimi. Her saniye ölçüm Monad testnet'e yazılıyor. Pano zincirden okuyor: durum normal." |
+| 2 | 18-30 sn | Sensör → Pano | Sensörde **Tehlike (2,00)** düğmesi | "Değer eşiği aşıyor. İşlem onaylandığı anda sözleşme olayı açıyor: pano kırmızı. Bu olayı artık kimse silemez." |
+| 3 | 30-45 sn | Pano | **İşletme olarak kapatmayı onayla** | "İşletme alarmı kapatmak istiyor. Sözleşme reddediyor, çünkü ölçümler hâlâ tehlikeli. Reddedilen deneme sayacı arttı ve deneme zincirde kayıtlı." |
+| 4 | 45-60 sn | Sensör → İzleyici → Pano | Sensörde **Durdur**; 10 saniye beklenir | "Sensör susarsa ne olur? Bağımsız izleyici süre dolunca kesintiyi zincire yazıyor. Sürenin dolduğunu sözleşme kendisi kontrol ediyor." |
+| 5 | 60-78 sn | Sensör → Pano | Sensörde **Normal (0,40)** ve **Başlat**; beş güvenli ölçüm beklenir; **İşletme olarak kapatmayı onayla**, sonra **Temsilci olarak kapatmayı onayla** | "Veri normale döndü. Beş güvenli ölçümden sonra işletme ve bağımsız temsilci birlikte onaylıyor. Olay ancak şimdi kapanıyor." |
+| 6 | 78-90 sn | Pano (Olay geçmişi) → gezgin | Geçmişteki olay satırı ve reddedilen deneme; gezgin bağlantısı | "Olay kapandı ama geçmiş ve reddedilen deneme herkese açık duruyor. İşletme, zincire ulaşmış bir alarmı tek başına kapatamaz ve silemez. Sınırımız: sensörün doğru ölçtüğünü kanıtlamıyoruz; kaydettiğimiz şey, hangi adresin ne gönderdiği ve neyi onayladığı." |
+
+Notlar:
+- Adım 4'te sensör en az 10 saniye (demo sensörünün sessizlik süresi) durmalı. Süre kısa kalırsa izleyici bildirim göndermez.
+- Adım 5'te kapatma için beş art arda güvenli ölçüm gerekir. Çekimde bu bekleme kesilebilir; anlatımda "beş ölçüm sonra" denir.
+- Ölçülen onay süresi ve işlem maliyeti hazır olursa adım 1'de tek cümleyle söylenir: _(ölçüm bekleniyor)_.
