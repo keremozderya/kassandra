@@ -26,11 +26,11 @@ const files = fs.readdirSync(voiceDir).filter((f) => /\.(mp3|wav|m4a)$/i.test(f)
 const PLAN = {
   1: [0.5, 4.6], // Amasra kartı
   2: [7.75, 9.35], // saat 18:09
-  3: [12.2, 16.5], // ışıklar
-  4: [16.7, 21.4], // soru
+  3: [13.0, 16.95], // "43 madenci" yazısı 13,1'de beliriyor
+  4: [17.1, 21.65], // soru (16,8)
   5: 'skip', // üç "İşletme" satırı ekranda yazıyor
-  6: [23.4, 27.7], // Kassandra kartı (23,9)
-  7: [27.9, 34.3], // demo başlıyor (27,2)
+  6: [24.0, 28.2], // Kassandra kartı (24,05)
+  7: [28.35, 34.6], // demo başlıyor (27,2)
   8: [35.0, 39.3], // eşik aşılıyor (36,7)
   9: [39.6, 42.3], // kapatma denemesi
   10: [42.6, 47.5], // ret (42,4)
