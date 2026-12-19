@@ -58,10 +58,45 @@ Sensör saniyede bir ölçüm gönderir. Bunu 12 saniyelik bloklu bir zincirde y
 | Yol | Sayfa | Ne yapar |
 |---|---|---|
 | `#/` | Pano | Canlı durum (Normal / Alarm / Veri yok), son değer, açık olay, olay geçmişi, işletme ve temsilci onay düğmeleri |
-| `#/sensor` | Sensör | Sensör benzetimi: sürgü, Başlat/Durdur, saniyede bir ölçüm gönderimi |
+| `#/sensorler` | Sensörler | Sözleşmeye kayıtlı bütün sensörler, canlı durumları ve işletme adresleri; "Panoda aç" |
+| `#/sensor` | Benzetim | Sensör benzetimi: sürgü, Başlat/Durdur, kademeli yükselt/düşür, saniyede bir ölçüm gönderimi |
 | `#/izleyici` | İzleyici | Veri kesilince kesintiyi zincire bildiren bağımsız izleyici |
 | `#/kurulum` | Kurulum | Demo cüzdanları, bakiyeleri, sensör kaydı, aktif sensör seçimi |
 | `#/hakkinda` | Hakkında | Ne yapar, nasıl kapanır, ne değildir, ölçümler |
+
+## Bir işletme bugün nasıl kullanır
+
+Üyelik, sunucu ya da izin yoktur. Zincirde hesap, cüzdan adresidir. Sözleşme her işletmeye açıktır; sensörü kaydeden adres o sensörün işletmesidir ve yönetici yoktur. Aşağıdakilerin hepsi bugün Monad testnet'te çalışır.
+
+1. **Siteyi aç:** https://keremozderya.github.io/kassandra/ → **Kurulum**. Tarayıcı işletme, temsilci, sensör ve izleyici için ayrı cüzdanlar üretir. Bu cüzdanlar o tarayıcıya ve site adresine bağlıdır.
+2. **Temsilcinin adresini al:** Bağımsız temsilci (işçi temsilcisi, müfettiş) siteyi **kendi cihazında** açar ve Kurulum'daki Temsilci adresini işletmeye iletir. Onay anahtarı temsilcinin cihazında kalır, işletmenin eline geçmez.
+3. **İşletme cüzdanını fonla:** İşletme adresine testnet MON gönderilir. "Diğer cüzdanlara dağıt" bunu aynı tarayıcıdaki diğer cüzdanlara paylaştırır. Temsilci de kendi cüzdanına onay işlemi için az miktarda MON koyar.
+4. **Sensörü kaydet:** Ad, birim, güvenli aralık, sessizlik süresi ve kapatma için gereken güvenli ölçüm sayısı girilir. "Temsilci adresi" alanına temsilcinin ilettiği adres yazılır. **İşletme olarak kaydet** ile sözleşmeye yazılır ve sensör numarası çıkar.
+5. **Veriyi gönder:** İki yol var:
+   - **Benzetim** sayfası (demo için).
+   - `tools/gateway/` altındaki komut satırı betiği. Gerçek bir sensör okuyucusunun çıktısı bu betiğe bağlanabilir. Betik anahtarı yalnızca ortam değişkeninden okur. Kurulum ayrıntıları o klasörün README'sinde.
+   - Kayıtta "Sensör (gönderici) adresi" olarak hangi anahtar yazıldıysa yalnızca o veri gönderebilir.
+6. **İzle ve kapat:**
+   - Herkes **Pano**'da ya da **Sensörler** sayfasında durumu canlı izler.
+   - İsteyen **İzleyici**'yi açıp kesintiyi zincire bildirebilir.
+   - Olay açılırsa işletme ve temsilci, kendi cihazlarında sensör numarasını seçip **Pano**'dan onay verir. Dört koşul sağlanmadan olay kapanmaz.
+
+**Maliyet:** Testnet ölçümünde (13:23, gaz fiyatı 102 gwei) sıradan bir ölçüm 0,00816 MON tuttu. Saniyede bir gönderim dakikada yaklaşık 0,49 MON eder. Gerçek kullanımda gönderim aralığı bu maliyete göre seçilmelidir.
+
+**Bugün olmayanlar:**
+- MetaMask gibi bir cüzdan bağlantısı yok. Cüzdanlar tarayıcıda üretilir ve yalnızca testnet içindir.
+- Tarayıcı verisi silinirse o tarayıcıdaki cüzdanlar kaybolur.
+- Gerçek donanımla deneme yapılmadı.
+- Alarm için SMS, e-posta ya da bildirim yok; durumu görmek için sayfanın açık olması gerekir.
+- Sözleşme yalnızca Monad testnet'tedir, ana ağda değildir.
+
+## Yol haritası
+
+Aşağıdakiler henüz yapılmadı; sıra önceliğe göredir.
+
+1. **Cüzdan bağlantısı:** İşletme ve temsilcinin MetaMask gibi kendi cüzdanlarıyla imzalaması. Tarayıcı cüzdanı yalnızca demo için kalır.
+2. **Gerçek donanım örneği:** Bir gaz ya da sıcaklık sensörünün okuyucusunu `tools/gateway` betiğine bağlayan, adım adım anlatılmış bir örnek.
+3. **Bildirim:** Olay açıldığında ya da kapatma denemesi reddedildiğinde temsilciye haber veren isteğe bağlı bir bildirim. Kayıt yine zincirde kalır; bildirim yalnızca haber verir.
 
 ## Çalıştırma
 

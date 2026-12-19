@@ -6,7 +6,7 @@
 
 **Sorun.** Tehlikeyi bildiren sistemin tek kontrolü, tehlikenin duyulmasını istemeyebilecek taraftaysa ne olur? Gaz, sıcaklık ya da basınç sensörlerinin verisi genellikle işletmenin kendi sisteminde durur: alarmı işletme görür, işletme kapatır, kaydı işletme tutar. İşçi temsilcisi, müfettiş ya da aile o anda bunu bilmez.
 
-**Çözüm.** Sensör verisi Monad'daki tek bir sözleşmeye saniyede bir yazılır. Ölçüm güvenli aralığın dışına çıkınca sözleşme herkese açık bir olay açar. Olay ancak dört koşul birlikte sağlanınca kapanır: veri akışı güncel, son ölçümler art arda güvenli, işletme onayladı, bağımsız temsilci onayladı. Koşullar sağlanmadan yapılan kapatma denemesi reddedilir ve zincirde kayıtlı kalır. Sensör susarsa bağımsız bir izleyici bunu zincire bildirir; sözleşme sürenin gerçekten dolduğunu kendisi kontrol eder. Sözleşmenin sahibi, yönetici fonksiyonu ve yükseltme yolu yoktur.
+**Çözüm.** Sensör verisi Monad'daki tek bir sözleşmeye saniyede bir yazılır. Ölçüm güvenli aralığın dışına çıkınca sözleşme herkese açık bir olay açar. Olay ancak dört koşul birlikte sağlanınca kapanır: veri akışı güncel, son ölçümler art arda güvenli, işletme onayladı, bağımsız temsilci onayladı. Koşullar sağlanmadan yapılan kapatma denemesi reddedilir ve zincirde kayıtlı kalır. Sensör susarsa bağımsız bir izleyici bunu zincire bildirir; sözleşme sürenin gerçekten dolduğunu kendisi kontrol eder. Sözleşmenin sahibi, yönetici fonksiyonu ve yükseltme yolu yoktur. Sözleşme her işletmeye açıktır; sensörü kaydeden adres o sensörün işletmesidir, yönetici yoktur.
 
 **Başlık iddiası:** İşletme, zincire ulaşmış bir alarmı tek başına kapatamaz ve silemez.
 
