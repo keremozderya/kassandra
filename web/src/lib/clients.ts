@@ -2,17 +2,18 @@ import {
   BaseError,
   ContractFunctionRevertedError,
   createPublicClient,
-  createWalletClient,
   encodeFunctionData,
   fallback,
+  formatTransactionReceipt,
   http,
+  keccak256,
   parseEventLogs,
   type Address,
   type Hex,
   type TransactionReceipt,
 } from 'viem'
 import { OPEN_ALARM_ADDRESS, openAlarmAbi } from '../chain/contract'
-import { chain, READ_RPC_URLS, WRITE_RPC_URLS } from '../chain/monad'
+import { chain, READ_RPC_URLS, SYNC_RPC_URLS } from '../chain/monad'
 import { getBurnerAccount, type Role } from './burner'
 
 /**
@@ -89,24 +90,16 @@ export function readingGas(
   return READING_GAS_NORMAL
 }
 
-const wallets = new Map<Role, ReturnType<typeof makeWallet>>()
 const nonces = new Map<Role, number>()
 const queues = new Map<Role, Promise<unknown>>()
-let syncSupported = true
 let feeCache: { at: number; maxFeePerGas: bigint; maxPriorityFeePerGas: bigint } | null = null
 
-function makeWallet(role: Role) {
-  return createWalletClient({ account: getBurnerAccount(role), chain, transport: makeTransport(WRITE_RPC_URLS) })
-}
-
-function walletFor(role: Role) {
-  let wallet = wallets.get(role)
-  if (!wallet) {
-    wallet = makeWallet(role)
-    wallets.set(role, wallet)
-  }
-  return wallet
-}
+/** Hızlı gönderim (eth_sendRawTransactionSync) için adres başına birer istemci; her biri tek kez denenir. */
+const syncClients = SYNC_RPC_URLS.map((url) =>
+  createPublicClient({ chain, transport: http(url, { retryCount: 0, timeout: 5_000 }) }),
+)
+/** Bir adres hızlı gönderimi desteklemiyorsa bir daha denenmez. */
+const syncUnsupported = new Set<number>()
 
 async function currentFees() {
   if (feeCache && Date.now() - feeCache.at < 20_000) return feeCache
@@ -121,9 +114,79 @@ async function nextNonce(role: Role): Promise<number> {
   return publicClient.getTransactionCount({ address: getBurnerAccount(role).address, blockTag: 'pending' })
 }
 
+function errorText(e: unknown): string {
+  return e instanceof BaseError ? `${e.shortMessage} ${e.details}` : e instanceof Error ? e.message : String(e)
+}
+
 function isMethodMissing(e: unknown): boolean {
-  const text = e instanceof BaseError ? `${e.shortMessage} ${e.details}` : String(e)
-  return /-32601|method not found|not supported|does not exist|unknown method|not available/i.test(text)
+  return /-32601|method not found|not supported|does not exist|unknown method|not available/i.test(errorText(e))
+}
+
+/** Düğüm bu işlemi zaten biliyor: önceki bir deneme ulaşmış demektir, hata değildir. */
+function isAlreadyKnown(e: unknown): boolean {
+  return /already known|already imported|known transaction|already exists|nonce too low/i.test(errorText(e))
+}
+
+type RawTx = { to: Address; data?: Hex; value?: bigint; gas: bigint }
+
+/**
+ * İşlemi bir kez imzalar, sonra onaylanana kadar aynı imzalı işlemi gönderir.
+ * 1) Hızlı yol: eth_sendRawTransactionSync destekleyen adresler sırayla, birer kez (makbuz aynı çağrıda gelir).
+ * 2) Yedek yol: eth_sendRawTransaction tüm adreslerde sırayla, ardından makbuz okuma istemcisinden beklenir.
+ * İşlem tek imzalı olduğu için birden fazla adrese gitmesi zararsızdır; zincir onu bir kez işler.
+ */
+async function signAndSubmit(role: Role, tx: RawTx): Promise<{ receipt: TransactionReceipt; ms: number }> {
+  const account = getBurnerAccount(role)
+  const [nonce, fees] = await Promise.all([nextNonce(role), currentFees()])
+  const serialized = await account.signTransaction({
+    chainId: chain.id,
+    type: 'eip1559',
+    nonce,
+    to: tx.to,
+    data: tx.data,
+    value: tx.value ?? 0n,
+    gas: tx.gas,
+    maxFeePerGas: fees.maxFeePerGas,
+    maxPriorityFeePerGas: fees.maxPriorityFeePerGas,
+  })
+  const hash = keccak256(serialized)
+
+  const started = performance.now()
+  try {
+    let receipt: TransactionReceipt | null = null
+
+    for (const [i, client] of syncClients.entries()) {
+      if (syncUnsupported.has(i)) continue
+      try {
+        const raw = await client.request({ method: 'eth_sendRawTransactionSync', params: [serialized] } as never)
+        receipt = formatTransactionReceipt(raw as never) as TransactionReceipt
+        break
+      } catch (e) {
+        if (isMethodMissing(e)) syncUnsupported.add(i)
+        if (isAlreadyKnown(e)) break // önceki deneme ulaşmış; makbuzu aşağıda bekle
+        // istek sınırı ya da ağ hatası: sıradaki adresi dene
+      }
+    }
+
+    if (!receipt) {
+      try {
+        await publicClient.request({ method: 'eth_sendRawTransaction', params: [serialized] })
+      } catch (e) {
+        if (!isAlreadyKnown(e)) throw e
+      }
+      receipt = await publicClient.waitForTransactionReceipt({ hash, pollingInterval: 300, timeout: 20_000 })
+    }
+
+    nonces.set(role, nonce + 1)
+    if (receipt.status !== 'success') {
+      nonces.delete(role)
+      throw new Error('İşlem zincire girdi ama geri alındı (revert).')
+    }
+    return { receipt, ms: Math.round(performance.now() - started) }
+  } catch (e) {
+    nonces.delete(role) // sıradaki işlem nonce'u zincirden yeniden okur
+    throw e
+  }
 }
 
 async function doSend(role: Role, call: WriteCall): Promise<SendResult> {
@@ -137,53 +200,24 @@ async function doSend(role: Role, call: WriteCall): Promise<SendResult> {
     } as never)
   }
 
-  const wallet = walletFor(role)
-  const [nonce, fees] = await Promise.all([nextNonce(role), currentFees()])
-  const request = {
+  const { receipt, ms } = await signAndSubmit(role, {
     to: OPEN_ALARM_ADDRESS,
     data: encodeFunctionData(contractCall as never),
     gas: call.gas ?? GAS_LIMITS[call.functionName],
-    nonce,
-    maxFeePerGas: fees.maxFeePerGas,
-    maxPriorityFeePerGas: fees.maxPriorityFeePerGas,
+  })
+  return {
+    hash: receipt.transactionHash,
+    receipt,
+    ms,
+    events: parseEventLogs({ abi: openAlarmAbi, logs: receipt.logs }),
   }
+}
 
-  const sendThenWait = async () => {
-    const hash = await wallet.sendTransaction(request)
-    return publicClient.waitForTransactionReceipt({ hash, pollingInterval: 250 })
-  }
-
-  const started = performance.now()
-  try {
-    let receipt: TransactionReceipt
-    if (syncSupported) {
-      try {
-        // eth_sendRawTransactionSync: Monad makbuzu aynı çağrıda döndürür.
-        receipt = await wallet.sendTransactionSync(request)
-      } catch (e) {
-        if (!isMethodMissing(e)) throw e
-        syncSupported = false
-        receipt = await sendThenWait()
-      }
-    } else {
-      receipt = await sendThenWait()
-    }
-    const ms = Math.round(performance.now() - started)
-    nonces.set(role, nonce + 1)
-    if (receipt.status !== 'success') {
-      nonces.delete(role)
-      throw new Error('İşlem zincire girdi ama geri alındı (revert).')
-    }
-    return {
-      hash: receipt.transactionHash,
-      receipt,
-      ms,
-      events: parseEventLogs({ abi: openAlarmAbi, logs: receipt.logs }),
-    }
-  } catch (e) {
-    nonces.delete(role) // sıradaki işlem nonce'u zincirden yeniden okur
-    throw e
-  }
+function enqueue<T>(role: Role, task: () => Promise<T>): Promise<T> {
+  const previous = queues.get(role) ?? Promise.resolve()
+  const next = previous.catch(() => undefined).then(task)
+  queues.set(role, next)
+  return next
 }
 
 /**
@@ -191,10 +225,7 @@ async function doSend(role: Role, call: WriteCall): Promise<SendResult> {
  * Aynı rolün işlemleri sıraya girer (nonce çakışmaz). Gaz limiti ve ücret burada ayarlanır.
  */
 export function sendAndWait(role: Role, call: WriteCall): Promise<SendResult> {
-  const previous = queues.get(role) ?? Promise.resolve()
-  const next = previous.catch(() => undefined).then(() => doSend(role, call))
-  queues.set(role, next)
-  return next
+  return enqueue(role, () => doSend(role, call))
 }
 
 /**
@@ -202,31 +233,10 @@ export function sendAndWait(role: Role, call: WriteCall): Promise<SendResult> {
  * gönderilen MON'u diğer demo cüzdanlarına dağıtmak için kullanır. Aynı rolün sırasına girer.
  */
 export function transferMon(role: Role, to: Address, value: bigint): Promise<Hex> {
-  const previous = queues.get(role) ?? Promise.resolve()
-  const next = previous
-    .catch(() => undefined)
-    .then(async () => {
-      const [nonce, fees] = await Promise.all([nextNonce(role), currentFees()])
-      try {
-        const hash = await walletFor(role).sendTransaction({
-          to,
-          value,
-          gas: 21_000n,
-          nonce,
-          maxFeePerGas: fees.maxFeePerGas,
-          maxPriorityFeePerGas: fees.maxPriorityFeePerGas,
-        })
-        const receipt = await publicClient.waitForTransactionReceipt({ hash, pollingInterval: 250 })
-        nonces.set(role, nonce + 1)
-        if (receipt.status !== 'success') throw new Error('Gönderim zincire girdi ama geri alındı.')
-        return hash
-      } catch (e) {
-        nonces.delete(role)
-        throw e
-      }
-    })
-  queues.set(role, next)
-  return next
+  return enqueue(role, async () => {
+    const { receipt } = await signAndSubmit(role, { to, value, gas: 21_000n })
+    return receipt.transactionHash
+  })
 }
 
 /** Sözleşmenin revert adı (ör. "NotSilent"); sözleşme hatası değilse null. */

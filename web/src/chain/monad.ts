@@ -21,23 +21,20 @@ export const IS_TESTNET = chain.id === monadTestnet.id
 
 /*
  * RPC adresleri. Etkinlik ağında herkes aynı çıkış adresini paylaştığı için resmî adres
- * (testnet-rpc.monad.xyz) isteklerin çoğunu HTTP 429 ile reddediyor; bu yüzden sıranın başında değil.
- * Sıradaki adres, önceki hata verirse ya da cevap vermezse denenir. 19 Aralık 14:04 ölçümü:
- * ankr ve drpc 6/6 başarılı, resmî adres ve monadinfra 2/6.
+ * (testnet-rpc.monad.xyz) ve monadinfra isteklerin çoğunu HTTP 429 ile reddediyor (19 Aralık 14:04: 2/6).
+ * drpc sorunsuz cevap veriyor ama eth_sendRawTransactionSync desteklemiyor.
+ * ankr'ın ücretsiz eth_call kotası birkaç dakikada doluyor; yalnızca son çare.
  */
-const ANKR = 'https://rpc.ankr.com/monad_testnet'
 const DRPC = 'https://monad-testnet.drpc.org'
 const OFFICIAL = 'https://testnet-rpc.monad.xyz'
 const MONADINFRA = 'https://rpc-testnet.monadinfra.com'
+const ANKR = 'https://rpc.ankr.com/monad_testnet'
 
-/** Okuma sırası. */
-export const READ_RPC_URLS: readonly string[] = IS_TESTNET ? [ANKR, DRPC, OFFICIAL, MONADINFRA] : [RPC_URL]
+/** Okuma ve düz işlem gönderimi (eth_sendRawTransaction) sırası. */
+export const READ_RPC_URLS: readonly string[] = IS_TESTNET ? [DRPC, OFFICIAL, MONADINFRA, ANKR] : [RPC_URL]
 
-/**
- * Yazma sırası. drpc sona alındı: eth_sendRawTransactionSync desteklemiyor,
- * oraya düşülürse işlem gönder-sonra-bekle yoluna geçer (bkz. lib/clients.ts).
- */
-export const WRITE_RPC_URLS: readonly string[] = IS_TESTNET ? [ANKR, OFFICIAL, MONADINFRA, DRPC] : [RPC_URL]
+/** Makbuzu aynı çağrıda döndüren gönderimi (eth_sendRawTransactionSync) destekleyen adresler. */
+export const SYNC_RPC_URLS: readonly string[] = IS_TESTNET ? [OFFICIAL, MONADINFRA] : [RPC_URL]
 
 export const EXPLORER_URL = 'https://testnet.monadvision.com'
 
