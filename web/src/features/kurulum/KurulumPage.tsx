@@ -2,12 +2,22 @@ import { useState, type FormEvent } from 'react'
 import { isAddress } from 'viem'
 import { IS_CONTRACT_SET } from '../../chain/contract'
 import { getBurnerAddress, ROLE_DESCRIPTIONS, ROLE_LABELS, ROLES, type Role } from '../../lib/burner'
-import { errorMessage, sendAndWait } from '../../lib/clients'
+import { errorMessage, sendAndWait, transferMon } from '../../lib/clients'
 import { formatMon, toScaled } from '../../lib/format'
 import { readBalance, readSensorCount } from '../../lib/reads'
 import { useActiveSensorId } from '../../lib/sensorId'
 import { AddressLink, Button, Field, Mono, Notice, PageHeader, Panel, TextInput, TxLink } from '../../lib/ui'
 import { usePolling } from '../../lib/usePolling'
+
+/** İşletme cüzdanından diğer demo cüzdanlarına dağıtılacak tutarlar (wei). */
+const MON = 1_000_000_000_000_000_000n
+const DISTRIBUTION: readonly { role: Role; amount: bigint }[] = [
+  { role: 'reporter', amount: 8n * MON },
+  { role: 'representative', amount: MON / 2n },
+  { role: 'watcher', amount: MON / 2n },
+]
+/** Dağıtım için İşletme cüzdanında bulunması gereken en düşük bakiye: 9 MON dağıtılır, 0,5 MON işletmede kalır. */
+const DISTRIBUTION_MIN = (19n * MON) / 2n
 
 /** Bir cüzdanın art arda işlem gönderebilmesi için gereken en düşük bakiye (rezerv kuralı payıyla). */
 const LOW_BALANCE = 200_000_000_000_000_000n // 0,2 MON
@@ -39,6 +49,31 @@ export default function KurulumPage() {
 
 function Wallets() {
   const balances = usePolling(readBalances, 4000)
+  const [busy, setBusy] = useState(false)
+  const [progress, setProgress] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+
+  const operatorBalance = balances.data?.operator
+  const canDistribute = operatorBalance !== undefined && operatorBalance >= DISTRIBUTION_MIN
+
+  const distribute = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      for (const [i, target] of DISTRIBUTION.entries()) {
+        setProgress(`${ROLE_LABELS[target.role]} cüzdanına gönderiliyor (${i + 1}/${DISTRIBUTION.length})`)
+        await transferMon('operator', getBurnerAddress(target.role), target.amount)
+        // Monad rezerv bakiye kuralı: art arda değer gönderimleri arasında birkaç blok beklenir.
+        await new Promise((resolve) => setTimeout(resolve, 2500))
+      }
+      setProgress('Dağıtım tamamlandı. Bakiyeler birkaç saniye içinde güncellenir.')
+    } catch (e) {
+      setProgress(null)
+      setError(errorMessage(e))
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
     <Panel title="Demo cüzdanları">
@@ -56,6 +91,32 @@ function Wallets() {
           <Notice tone="warn">Bakiyeler okunamadı: {errorMessage(balances.error)}</Notice>
         </div>
       ) : null}
+
+      <div className="mt-5 border-t border-line/70 pt-5">
+        <h3 className="font-medium">Tek gönderimle fonla</h3>
+        <p className="mt-1 max-w-[62ch] text-sm text-muted">
+          MetaMask'ten yalnızca İşletme adresine 10 MON gönder. Sonra bu düğme İşletme cüzdanından Sensör'e 8,
+          Temsilci ve İzleyici'ye 0,5'er MON aktarır.
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-4">
+          <Button onClick={() => void distribute()} loading={busy} disabled={!canDistribute}>
+            Diğer cüzdanlara dağıt
+          </Button>
+          {!canDistribute && operatorBalance !== undefined ? (
+            <span className="text-sm text-muted">İşletme cüzdanında en az 9,5 MON olmalı.</span>
+          ) : null}
+        </div>
+        {progress ? (
+          <div className="mt-3">
+            <Notice tone={busy ? 'neutral' : 'ok'}>{progress}</Notice>
+          </div>
+        ) : null}
+        {error ? (
+          <div className="mt-3">
+            <Notice tone="alarm">Dağıtım yarıda kaldı: {error} Bakiyeleri kontrol edip yeniden dene.</Notice>
+          </div>
+        ) : null}
+      </div>
     </Panel>
   )
 }

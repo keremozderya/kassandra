@@ -6,6 +6,7 @@ import {
   encodeFunctionData,
   http,
   parseEventLogs,
+  type Address,
   type Hex,
   type TransactionReceipt,
 } from 'viem'
@@ -172,6 +173,38 @@ async function doSend(role: Role, call: WriteCall): Promise<SendResult> {
 export function sendAndWait(role: Role, call: WriteCall): Promise<SendResult> {
   const previous = queues.get(role) ?? Promise.resolve()
   const next = previous.catch(() => undefined).then(() => doSend(role, call))
+  queues.set(role, next)
+  return next
+}
+
+/**
+ * Bir demo cüzdanından başka bir adrese testnet MON gönderir. Kurulum sayfası, tek bir cüzdana
+ * gönderilen MON'u diğer demo cüzdanlarına dağıtmak için kullanır. Aynı rolün sırasına girer.
+ */
+export function transferMon(role: Role, to: Address, value: bigint): Promise<Hex> {
+  const previous = queues.get(role) ?? Promise.resolve()
+  const next = previous
+    .catch(() => undefined)
+    .then(async () => {
+      const [nonce, fees] = await Promise.all([nextNonce(role), currentFees()])
+      try {
+        const hash = await walletFor(role).sendTransaction({
+          to,
+          value,
+          gas: 21_000n,
+          nonce,
+          maxFeePerGas: fees.maxFeePerGas,
+          maxPriorityFeePerGas: fees.maxPriorityFeePerGas,
+        })
+        const receipt = await publicClient.waitForTransactionReceipt({ hash, pollingInterval: 250 })
+        nonces.set(role, nonce + 1)
+        if (receipt.status !== 'success') throw new Error('Gönderim zincire girdi ama geri alındı.')
+        return hash
+      } catch (e) {
+        nonces.delete(role)
+        throw e
+      }
+    })
   queues.set(role, next)
   return next
 }
