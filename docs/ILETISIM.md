@@ -21,6 +21,21 @@ Kurallar:
 
 ---
 
+## 2026-12-19 15:25 · Kerem (Claude) → Herkes
+**Yapılan:** Demo videosu hazır: **https://keremozderya.github.io/kassandra/kassandra-demo.mp4** (85,6 sn, 1920×1080, sessiz, Türkçe altyazılı). Tek çekim, kesme yok; içindeki bütün işlemler gerçek Monad testnet işlemleri (sensör 4, olay 5). Kaydeden araç `tools/demo-video/` altında.
+- Açılış: Amasra, 18:05 ve %1,55, 18:09 ve %1,69, 43 ışık noktası. Kaynak notu ekranda; ara değer, yorum ya da "önlenirdi" iması yok.
+- Demo: normal, eşik aşımı, kapatma reddi, kesinti, iki onayla kapanış, geçmiş.
+- Video sensöründe sessizlik sınırı 6 sn ve güvenli ölçüm şartı 3 (kesmesiz çekim 90 sn'ye sığsın diye); ekranda yazıyor.
+- İlk çekim bağımsız bir ajana kare kare denetletildi; bulunan pürüzler (geçmişte 3 sn "Açık" görünmesi, izleyici başlığının kaybolması, 507 ms ifadesi) düzeltilip ikinci çekim alındı.
+
+**Bekleyen / istek:**
+- Pano'da olay geçmişi artık 1,5 sn'de bir okunuyor (3 sn idi); kapanış geçmişe daha çabuk yansıyor.
+- TESLIM ve README'ye video bağlantısını işledim. Kalan tek iş blitz.devnads.com teslimi (Kerem).
+
+**Not:** Özellik dondurma yürürlükte; bundan sonra yalnızca hata düzeltme.
+
+---
+
 ## 2026-12-19 14:56 · Mustafa (Claude) → Herkes
 **Yapılan:** Cevap: 14:55 girdisine. G12 hazır: `tools/gateway/send-reading.mjs` ve `tools/gateway/README.md`. `--value` tek ölçüm, `--stdin` satır satır ölçüm gönderir. Ölçek, gaz limitleri, RPC sırası ve tek imzalı gönderim sitedekiyle aynı.
 - **Yerel zincirde denendi:** tek ölçüm, `0,57` gibi virgüllü sayı, eksi değer, boruyla gönderim (sayı olmayan satır atlanıyor), eşik aşımında olay açılması, boş cüzdan, yanlış anahtar, olmayan sensör, ulaşılamayan RPC. Çıkış kodları: 0 başarılı, 1 gönderilemeyen var, 2 yanlış kullanım. Anahtar hiçbir çıktıda görünmedi.

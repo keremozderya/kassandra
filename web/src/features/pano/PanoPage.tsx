@@ -82,7 +82,7 @@ export default function PanoPage() {
 
 function SensorBoard({ sensorId }: { sensorId: bigint }) {
   const snapshot = usePolling(() => readSensorSnapshot(sensorId), 1000)
-  const incidents = usePolling(() => readIncidents(sensorId), 3000)
+  const incidents = usePolling(() => readIncidents(sensorId), 1500)
   const points = useReadingHistory(snapshot.data?.sensor)
   // Kapatma sonucu burada tutulur: olay kapanıp panel değişse de mesaj ekranda kalır.
   const [result, setResult] = useState<ActionResult | null>(null)
@@ -459,7 +459,7 @@ function IncidentHistory(props: { sensor: Sensor; incidents: IncidentWithId[] | 
                   <td className="py-2.5 pr-4 text-right font-mono">
                     {formatValue(incident.worstValue)} {sensor.unit}
                   </td>
-                  <td className={`py-2.5 text-right font-mono ${incident.rejectedCloseAttempts > 0 ? 'text-alarm' : ''}`}>
+                  <td className={`py-2.5 text-right font-mono ${incident.rejectedCloseAttempts > 0 ? 'font-semibold text-alarm' : ''}`}>
                     {incident.rejectedCloseAttempts}
                   </td>
                 </tr>

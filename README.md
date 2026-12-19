@@ -128,6 +128,7 @@ Yerel zincirde denemek için `web/.env.example` dosyasındaki adımlara bakın.
 - Adres: `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`
 - Gezgin: https://testnet.monadvision.com/address/0x4F691cF44D061Bc6fa373cEa567805B06A744a52
 - Canlı site: https://keremozderya.github.io/kassandra/
+- Demo videosu (85 sn): https://keremozderya.github.io/kassandra/kassandra-demo.mp4
 
 ## Ölçümler
 

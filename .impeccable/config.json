@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "tools/demo-video/film.html"
+        ],
+        "createdAt": "2026-12-19T12:17:40.305Z",
+        "reason": "agent decided: the 43 dots are depicted light sources (memorial lamps) in a recorded video card, not UI chrome; the glow is the subject, verified in rendered frames"
+      }
+    ]
+  }
+}

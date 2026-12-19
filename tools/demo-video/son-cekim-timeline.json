@@ -1,0 +1,73 @@
+{
+ "sensorId": "4",
+ "offsetMs": 3585,
+ "totalMs": 85260,
+ "failures": [],
+ "timeline": [
+  {
+   "name": "opening",
+   "t": 0
+  },
+  {
+   "name": "tick",
+   "t": 4529
+  },
+  {
+   "name": "tick",
+   "t": 5529
+  },
+  {
+   "name": "tick",
+   "t": 6534
+  },
+  {
+   "name": "tick",
+   "t": 7541
+  },
+  {
+   "name": "cut",
+   "t": 9444
+  },
+  {
+   "name": "lamps",
+   "t": 10548
+  },
+  {
+   "name": "problem",
+   "t": 16592
+  },
+  {
+   "name": "kassandra",
+   "t": 23926
+  },
+  {
+   "name": "demo",
+   "t": 27210
+  },
+  {
+   "name": "alarm",
+   "t": 36726
+  },
+  {
+   "name": "ret",
+   "t": 42393
+  },
+  {
+   "name": "kesinti",
+   "t": 55359
+  },
+  {
+   "name": "kapandi",
+   "t": 64880
+  },
+  {
+   "name": "closing",
+   "t": 73264
+  },
+  {
+   "name": "end",
+   "t": 85258
+  }
+ ],
+ "note": "Monad testnet, 19 Aralık 2026 15:21. Süreler milisaniye; t değerleri film başlangıcına göre. Sensör 4, olay 5."
+}

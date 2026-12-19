@@ -24,7 +24,7 @@
 - Canlı site: https://keremozderya.github.io/kassandra/
 - Sözleşme (Monad testnet): `0x4F691cF44D061Bc6fa373cEa567805B06A744a52`
 - Gezgin: https://testnet.monadvision.com/address/0x4F691cF44D061Bc6fa373cEa567805B06A744a52
-- Demo videosu: _(yükleme bekleniyor)_
+- Demo videosu (85 sn, sessiz, altyazılı): https://keremozderya.github.io/kassandra/kassandra-demo.mp4
 
 **Takım.** Kerem, Mustafa, Nazlıcan.
 
